@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Callowhill: Build the Deal, Then Sell It | Fitler MBA S14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A41; --navy-deep:#111D2E; --ivory:#F7F3E9; --gold:#C9A227; --gold-soft:#D9BC5F;
+    --ink:#22303F; --muted:#6B7684; --red:#B3402F; --green:#2E7D5B;
+    --line:rgba(107,118,132,.22); --paper:#fff;
+    --c-founders:#1B2A41; --c-team:#7C8FA6; --c-angels:#C9A227; --c-seed:#2E7D5B;
+    --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{font-size:clamp(14px, min(1vw, 1.72vh), 22px)}
+  html,body{height:100%}
+  body{background:var(--ivory);font-family:var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+
+  header.top{background:var(--navy);color:var(--ivory);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  header.top h1{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1}
+  header.top .sub{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:5px;font-weight:600}
+  .mode-toggle{display:flex;border:1px solid rgba(247,243,233,.3);border-radius:8px;overflow:hidden}
+  .mode-toggle button{background:transparent;color:#C9D2DE;border:0;padding:8px 16px;font-size:.8rem;font-weight:600;cursor:pointer}
+  .mode-toggle button.active{background:var(--gold);color:var(--navy)}
+
+  .app{display:grid;grid-template-columns:23.25rem 1fr;gap:0;min-height:calc(100vh - 4.2rem)}
+  aside.rail{background:#EFE9DA;border-right:1px solid var(--line);padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px}
+  main{padding:20px 26px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+  .stagegrid{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:18px;align-items:start}
+
+  /* stage card */
+  .stage-card{background:var(--navy);color:var(--ivory);border-radius:12px;padding:20px 20px 18px;min-height:18.25rem;display:flex;flex-direction:column}
+  .stage-card .eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px}
+  .stage-card h2{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.12;margin-bottom:12px}
+  .predict{background:rgba(201,162,39,.16);border-left:3px solid var(--gold);padding:11px 13px;border-radius:0 8px 8px 0;font-size:1rem;line-height:1.4;color:#F3E9C6;font-weight:500}
+  .effects{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+  .effects li{font-size:.93rem;line-height:1.38;padding-left:16px;position:relative;color:#E4E9F0}
+  .effects li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .term-tag{display:inline-block;align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--gold-soft);padding:4px 9px;border-radius:5px}
+  .done-note{font-size:.84rem;line-height:1.45;color:#B9C4D2;margin-top:auto;padding-top:10px}
+  .controls{display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+  .btn{border-radius:9px;padding:12px 14px;font-size:.92rem;font-weight:700;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--gold);color:var(--navy)}
+  .btn-primary:disabled{opacity:.45;cursor:default}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:rgba(27,42,65,.3)}
+  .btn-ghost:disabled{opacity:.35;cursor:default}
+
+  .feed{display:flex;flex-direction:column;gap:2px;overflow:auto}
+  .feed .act{font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:8px 0 4px}
+  .feed .ev{display:flex;gap:9px;align-items:baseline;font-size:.82rem;line-height:1.3;padding:4px 6px;border-radius:6px;color:var(--muted)}
+  .feed .ev .n{flex:0 0 18px;font-weight:700;font-size:.72rem;text-align:right}
+  .feed .ev.done{color:var(--ink)}
+  .feed .ev.done .n{color:var(--green)}
+  .feed .ev.cur{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 0 0 1px var(--gold)}
+  .feed .ev.hid .t{letter-spacing:.2em}
+
+  /* cards */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px;box-shadow:0 1px 3px rgba(17,29,46,.05)}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:12px}
+  .card-head h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.5rem;line-height:1}
+  .card-head .frame{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .chip{background:#F4F0E4;border-radius:8px;padding:8px 10px}
+  .chip .k{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .chip .v{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:1.28rem;line-height:1.15;margin-top:2px}
+  .chip.hot{box-shadow:inset 0 0 0 2px var(--gold)}
+
+  .rows{display:flex;flex-direction:column}
+  .row{display:grid;grid-template-columns:minmax(0,1.25fr) 6rem 4.6rem minmax(0,1fr);gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);transition:background .5s ease}
+  .row:last-child{border-bottom:0}
+  .row .who{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  .row .sw{flex:0 0 11px;height:11px;border-radius:3px;margin-top:5px}
+  .row .nm{font-weight:600;color:var(--navy);font-size:.98rem;line-height:1.2}
+  .row .kd{font-size:.72rem;color:var(--muted);line-height:1.3;margin-top:1px}
+  .row .sh{text-align:right;font-size:.86rem;color:var(--ink)}
+  .row .pc{text-align:right;font-weight:700;color:var(--navy);font-size:1.06rem}
+  .row .pc small{display:block;font-size:.64rem;font-weight:600;color:var(--red);letter-spacing:.02em}
+  .row .pc small.up{color:var(--green)}
+  .row .barwrap{height:14px;background:#EFEBDD;border-radius:7px;overflow:hidden}
+  .row .bar{height:100%;border-radius:7px;width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .row.pending .bar{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 5px,transparent 5px 10px)}
+  .row.dormant{opacity:.36}
+  .row.sub{background:#F4F0E4;border-radius:8px;border-bottom:0;margin:2px 0}
+  .row.sub .nm{font-family:var(--serif);font-size:1.16rem;font-weight:700}
+  .row.sub .pc{font-size:1.3rem;font-family:var(--serif)}
+  .row.flash{background:rgba(201,162,39,.2)}
+  .colhead{display:grid;grid-template-columns:minmax(0,1.25fr) 6rem 4.6rem minmax(0,1fr);gap:10px;padding:0 6px 4px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .colhead span:nth-child(2),.colhead span:nth-child(3){text-align:right}
+
+  /* history */
+  .hist{display:flex;flex-direction:column;gap:9px}
+  .hrow{display:grid;grid-template-columns:minmax(0,10.6rem) minmax(0,1fr) 3.9rem;gap:10px;align-items:center;animation:rise .45s ease both}
+  .hrow .hl{font-size:.82rem;font-weight:600;color:var(--navy);line-height:1.2}
+  .hrow .hl small{display:block;font-weight:500;color:var(--muted);font-size:.7rem}
+  .hrow .hp{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--navy);text-align:right}
+  .hrow.ask .hp{color:var(--red)}
+  .stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#EFEBDD}
+  .stack i{display:block;height:100%;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.74rem;color:var(--muted)}
+  .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .empty{font-size:.9rem;color:var(--muted);line-height:1.5;padding:6px 2px}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* sale */
+  .pricebar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-bottom:6px}
+  .price{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:2.9rem;line-height:1;min-width:8.25rem}
+  .price small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:3px}
+  .sliderbox{position:relative;padding-top:2px}
+  .zones{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:0 9px}
+  .zones i{display:block;height:100%}
+  .zones .z1{background:#D9A79C}.zones .z2{background:#E6D08A}.zones .z3{background:#9CC7B2}
+  input[type=range]{width:100%;margin:-13px 0 0;background:transparent;-webkit-appearance:none;appearance:none;height:26px;display:block;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;background:transparent}
+  input[type=range]::-moz-range-track{height:8px;background:transparent}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--navy);border:3px solid var(--ivory);box-shadow:0 1px 4px rgba(0,0,0,.35);margin-top:-7px}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--navy);border:3px solid var(--ivory);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  input[type=range]:disabled{cursor:default;opacity:.6}
+  .zonecap{display:flex;margin:2px 9px 0;font-size:.64rem;color:var(--muted);line-height:1.25;font-weight:600}
+  .zonecap span{padding-right:6px;overflow:hidden}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px;align-items:center}
+  .presets button{border:1px solid rgba(27,42,65,.28);background:#fff;color:var(--navy);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;cursor:pointer}
+  .presets button.on{background:var(--navy);color:var(--ivory)}
+  .presets button:disabled{opacity:.4;cursor:default}
+  .presets .sp{flex:1}
+  .switch{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:600;color:var(--navy);cursor:pointer;user-select:none;border:1px solid rgba(27,42,65,.28);border-radius:999px;padding:5px 11px;background:#fff}
+  .switch input{accent-color:var(--red);width:14px;height:14px}
+  .switch.on{border-color:var(--red);color:var(--red);background:#FBEFEC}
+  .switch.locked{opacity:.4;pointer-events:none}
+
+  .moneybar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:#EFEBDD;margin-bottom:8px}
+  .moneybar i{display:flex;align-items:center;justify-content:center;height:100%;color:#fff;font-style:normal;font-size:.74rem;font-weight:700;white-space:nowrap;overflow:hidden;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .owns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .own{border-radius:8px;padding:7px 9px;background:#F4F0E4;border-top:4px solid var(--muted)}
+  .own .k{font-size:.66rem;font-weight:700;color:var(--navy);letter-spacing:.04em}
+  .own .g{font-family:var(--serif);font-weight:700;font-size:1.38rem;color:var(--navy);line-height:1.1;margin-top:1px}
+  .own .o{font-size:.68rem;color:var(--muted);line-height:1.3;margin-top:1px}
+  .own .o b{color:var(--ink)}
+  .own.zero .g{color:var(--red)}
+
+  .steps{display:flex;flex-direction:column;gap:8px}
+  .stp{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:8px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+  .stp .h{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .stp .t{font-weight:700;color:var(--navy);font-size:.98rem;line-height:1.25}
+  .stp .t small{font-weight:500;color:var(--muted);font-size:.76rem}
+  .stp .res{font-family:var(--serif);font-weight:700;font-size:1.5rem;color:var(--navy);text-align:right;line-height:1.05;grid-row:1 / span 2;grid-column:2}
+  .stp .res small{display:block;font-family:var(--sans);font-size:.66rem;font-weight:600;color:var(--muted)}
+  .stp .choice{grid-column:1 / -1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .opt{flex:1 1 150px;border:1px dashed rgba(107,118,132,.5);border-radius:7px;padding:5px 9px;font-size:.78rem;color:var(--muted);line-height:1.3}
+  .opt b{display:block;color:var(--ink);font-size:.92rem}
+  .opt.win{border:2px solid var(--gold);background:rgba(201,162,39,.12);color:var(--ink)}
+  .opt.win b{color:var(--navy)}
+  .opt.plus{border-style:solid;border-color:var(--red);background:#FBEFEC}
+  .stp .calc{grid-column:1 / -1;font-size:.84rem;color:var(--ink);line-height:1.5;margin-top:3px}
+  .stp .calc .pp{font-weight:700;color:var(--navy)}
+  .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .pay div{background:#F4F0E4;border-radius:7px;padding:6px 9px;font-size:.74rem;color:var(--muted);line-height:1.3}
+  .pay div b{display:block;font-family:var(--serif);font-size:1.22rem;color:var(--navy);line-height:1.1}
+  .pay div.sam{background:rgba(124,143,166,.2)}
+  .saleveil{display:none;border:2px dashed var(--gold);border-radius:10px;padding:34px 24px;text-align:center;font-family:var(--serif);font-size:1.7rem;color:var(--navy);font-weight:600;line-height:1.25;background:rgba(201,162,39,.08)}
+  .saleveil small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+  #sale.veiled .saleveil{display:block}
+  #sale.veiled .salebody{display:none}
+  .salebody .anim{animation:rise .5s ease both}
+  .salebody .anim.d1{animation-delay:.25s}.salebody .anim.d2{animation-delay:.6s}.salebody .anim.d3{animation-delay:.95s}
+
+  .hint{font-size:.74rem;color:var(--muted);line-height:1.5}
+  .hint kbd{font-family:inherit;font-size:.7rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;color:var(--ink)}
+  .fine{font-size:.68rem;color:var(--muted);line-height:1.5;margin-top:2px}
+
+  @media (max-width:1180px){
+    .app{grid-template-columns:1fr}
+    aside.rail{border-right:0;border-bottom:1px solid var(--line)}
+    .feed{max-height:180px}
+    .stagegrid{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .chips{grid-template-columns:repeat(2,1fr)}
+    .owns{grid-template-columns:repeat(2,1fr)}
+    .pay{grid-template-columns:1fr 1fr}
+    .row,.colhead{grid-template-columns:minmax(0,1.3fr) 82px 60px}
+    .row .barwrap,.colhead span:nth-child(4){display:none}
+    .pricebar{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1>Callowhill</h1>
+    <div class="sub">Build the deal, then sell it &middot; Fitler MBA &middot; S14 Funding Your Business</div>
+  </div>
+  <div class="mode-toggle" role="group" aria-label="Mode">
+    <button id="mode-fac" class="active" title="Ask the room first, then reveal">Facilitate</button>
+    <button id="mode-exp" title="Reveal right away, for working through it on your own">Explore</button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="rail">
+    <div class="stage-card" id="stage-card"></div>
+    <div class="controls">
+      <button class="btn btn-ghost" id="btn-back" title="Step back (left arrow)">&larr; Back</button>
+      <button class="btn btn-primary" id="btn-main">First event</button>
+      <button class="btn btn-ghost" id="btn-reset">Reset</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </aside>
+
+  <main>
+    <div class="stagegrid">
+
+      <section class="card" id="cap" aria-label="Cap table">
+        <div class="card-head"><h2>The Cap Table</h2><div class="frame">Who owns what</div></div>
+        <div class="chips" id="chips"></div>
+        <div class="colhead"><span>Holder</span><span>Shares</span><span>Owns</span><span></span></div>
+        <div class="rows" id="rows"></div>
+      </section>
+
+      <section class="card" id="hist" aria-label="Founders' share, step by step">
+        <div class="card-head"><h2>The Founders' Share</h2><div class="frame">Step by step</div></div>
+        <div class="hist" id="hist-body"></div>
+        <div class="legend">
+          <span><b style="background:var(--c-founders)"></b>Founders</span>
+          <span><b style="background:var(--c-angels)"></b>Angels</span>
+          <span><b style="background:var(--c-team)"></b>Option pool</span>
+          <span><b style="background:var(--c-seed)"></b>Seed investors (WVC)</span>
+        </div>
+      </section>
+
+      <section class="card" id="sale" aria-label="The sale" style="display:none">
+        <div class="card-head"><h2>The Sale</h2><div class="frame">Last money in, first money out</div></div>
+        <div class="pricebar">
+          <div class="price"><small>Sale price</small><span id="price">$15M</span></div>
+          <div class="sliderbox">
+            <div class="zones" id="zones"></div>
+            <input type="range" id="slider" min="0" max="1000" step="1" value="387" aria-label="Sale price">
+            <div class="zonecap" id="zonecap"></div>
+          </div>
+        </div>
+        <div class="presets" id="presets">
+          <button data-x="6">$6M</button><button data-x="15">$15M</button><button data-x="25">$25M</button><button data-x="60">$60M</button>
+          <span class="sp"></span>
+          <label class="switch" id="sw-part"><input type="checkbox" id="ck-part">WVC asks for participating</label>
+          <label class="switch" id="sw-pool"><input type="checkbox" id="ck-pool">20% option pool</label>
+        </div>
+        <div class="saleveil" id="saleveil"></div>
+        <div class="salebody" id="salebody"></div>
+      </section>
+
+    </div>
+
+    <div class="hint">
+      <kbd>Space</kbd> / <kbd>&rarr;</kbd> next &nbsp;&middot;&nbsp; <kbd>&larr;</kbd> back &nbsp;&middot;&nbsp;
+      Facilitate asks the question first. Explore shows the answer right away.
+    </div>
+    <div class="fine">Teaching sample: a fictional company and fictional investors. Simplifications: the whole option pool is counted as granted, the money option holders pay to exercise is left out except in Sam's line, and the angels' and WVC's preferred stock stand side by side at a sale. For education. Not legal advice.</div>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   CORE: pure data and pure computation. No DOM in this block.
+   ============================================================ */
+// @@CORE-START@@
+const DANA = 4500000, MARCUS = 3000000, F = DANA + MARCUS;
+const SAFE_AMT = 1e6, SAFE_CAP = 10e6, SEED_AMT = 5e6, PRE = 20e6;
+const POOL0 = 1500000;                 // the pool Dana sets aside in year 1
+const SAM_OPTS = 125000, SAM_STRIKE = 0.5;
+const EPS = 1e-9;
+
+// Cap table for a set of facts. c = { safe, pool: 0|12|20, seed, closed, sam }
+function capModel(c) {
+  const pool0 = c.pool ? POOL0 : 0;
+  // A post-money SAFE gets 10% of everything that exists before the priced round,
+  // the pool included: (F + pool0) is the other 90%.
+  const angels = c.safe ? (F + pool0) / 9 : 0;
+  let pool = pool0, seed = 0, price = null, post = null;
+  if (c.seed) {
+    if (c.pool === 20) {               // pool topped up to 20% after closing, counted in the pre-money
+      const base = F + angels;
+      pool = base / (1 - 0.20 / 0.80) - base;
+    }
+    const pre = F + angels + pool;
+    price = PRE / pre;
+    seed = SEED_AMT / price;
+    post = PRE + SEED_AMT;
+  }
+  const total = F + angels + pool + seed;
+  return { dana: DANA, marcus: MARCUS, founders: F, angels, pool, seed, total, price, post,
+           safe: !!c.safe, hasPool: !!c.pool, hasSeed: !!c.seed, closed: !!c.closed, sam: !!c.sam, pool20: c.pool === 20 };
+}
+
+// Who gets what at a sale. Both series of preferred are 1x and stand side by side.
+// Non-participating: each takes the bigger of money back or converting to common.
+// Participating (seed only): money back, then shares with the common as well.
+function waterfall(cap, X, participating) {
+  const base = cap.founders + cap.pool, S = cap.seed, A = cap.angels, SP = SEED_AMT, AP = SAFE_AMT;
+  const aPrice = AP / A, sPrice = SP / S;
+  let r = null;
+  if (X <= SP + AP + EPS) {
+    r = { seed: X * SP / (SP + AP), ang: X * AP / (SP + AP), pps: 0, sconv: false, aconv: false, short: X < SP + AP - EPS };
+  } else if (participating) {
+    for (const aconv of [false, true]) {
+      const rem = X - SP - (aconv ? 0 : AP);
+      const pps = rem / (base + S + (aconv ? A : 0));
+      const ok = aconv ? pps >= aPrice - EPS : pps <= aPrice + EPS;
+      if (ok) { r = { seed: SP + S * pps, ang: aconv ? A * pps : AP, pps, sconv: false, aconv, seedExtra: S * pps }; break; }
+    }
+  } else {
+    outer:
+    for (const sconv of [false, true]) for (const aconv of [false, true]) {
+      const pref = (sconv ? 0 : SP) + (aconv ? 0 : AP);
+      if (X < pref) continue;
+      const pps = (X - pref) / (base + (sconv ? S : 0) + (aconv ? A : 0));
+      const sOK = sconv ? pps >= sPrice - EPS : pps <= sPrice + EPS;
+      const aOK = aconv ? pps >= aPrice - EPS : pps <= aPrice + EPS;
+      if (sOK && aOK) { r = { seed: sconv ? S * pps : SP, ang: aconv ? A * pps : AP, pps, sconv, aconv }; break outer; }
+    }
+  }
+  // what each preferred holder would get by converting instead (the other holder's choice held fixed)
+  if (!r.short && !participating) {
+    const sAltPps = Math.max(0, X - (r.aconv ? 0 : AP)) / (base + S + (r.aconv ? A : 0));
+    r.seedBack = SP; r.seedConv = S * sAltPps;
+  }
+  if (!r.short) {
+    const pref = (r.sconv ? 0 : SP);
+    const share = participating ? base + S + A : base + (r.sconv ? S : 0) + A;
+    r.angBack = AP; r.angConv = A * Math.max(0, X - pref) / share;
+  }
+  r.X = X; r.participating = !!participating;
+  r.dana = cap.dana * r.pps; r.marcus = cap.marcus * r.pps; r.founders = r.dana + r.marcus;
+  r.team = cap.pool * r.pps; r.sam = Math.max(0, r.pps - SAM_STRIKE) * SAM_OPTS;
+  r.commonLeft = r.founders + r.team; r.commonShares = base;
+  return r;
+}
+
+// Price lines on the slider: below `floor` the common gets nothing; above `line` everyone gets their percent.
+function breakpoints(cap, participating) {
+  return { floor: SEED_AMT + SAFE_AMT, line: participating ? null : cap.price * cap.total };
+}
+
+const ACTS = { 1: 'Act 1 · Build the deal', 2: 'Act 2 · Sell the company' };
+
+const EVENTS = [
+  { id: 1, act: 1, when: 'Year 0', short: 'Founding',
+    label: 'Dana and Marcus start Callowhill.',
+    ask: '7,500,000 shares. Dana takes 60% and Marcus takes 40%. Who owns the company?',
+    effects: ['Dana: 4,500,000 shares', 'Marcus: 3,000,000 shares', 'The founders own 100%.'],
+    term: 'Common stock', cap: {} },
+  { id: 2, act: 1, when: 'Year 1', short: 'The angels’ SAFE',
+    label: 'Four angels put in $1M on a SAFE.',
+    ask: 'The SAFE has a $10M post-money cap. What did Dana and Marcus just sell?',
+    effects: ['$1M ÷ $10M = 10%', 'Founders: 100% → 90%', 'No shares yet. The SAFE turns into shares at the next round.'],
+    term: 'SAFE · Valuation cap', cap: { safe: true } },
+  { id: 3, act: 1, when: 'Year 1', short: 'The option pool',
+    label: 'Dana starts hiring. She sets aside 1,500,000 shares for the team.',
+    ask: 'Nobody has been hired yet. Whose percentage just went down?',
+    effects: ['Option pool: 15%', 'Founders: 90% → 75%', 'The angels keep their 10%. That is what a post-money SAFE promises them.'],
+    term: 'Option pool · Fully diluted', cap: { safe: true, pool: 12 } },
+  { id: 4, act: 1, when: 'Year 2', short: '“$5 at $20”',
+    label: 'WVC: “We’re in for $5 at $20.”',
+    ask: '$5M in, at a $20M pre-money valuation. What will WVC own?',
+    effects: ['$20M + $5M = $25M post-money', '$5M ÷ $25M = 20%', '$20M ÷ 10,000,000 shares = $2.00 a share', 'Founders: 75% → 60%'],
+    term: 'Pre-money · Post-money', cap: { safe: true, pool: 12, seed: true } },
+  { id: 5, act: 1, when: 'Year 2', short: 'WVC asks for a 20% pool', flag: 'ask',
+    label: 'WVC: “And we want the option pool at 20% after closing.”',
+    ask: 'The extra pool shares get counted in the $20M. Who pays for them?',
+    effects: ['Everyone who was here before WVC.', 'The price drops from $2.00 to $1.76 a share.', 'Founders: 60% → 52.9%. WVC still gets its 20%.', 'The headline is still $20M.'],
+    term: 'The pool is in the pre-money', cap: { safe: true, pool: 20, seed: true } },
+  { id: 6, act: 1, when: 'Year 2', short: 'Dana’s hiring plan',
+    label: 'Dana brings her hiring plan.',
+    ask: 'Fifteen people over 18 months adds up to 7.2% of the company. What does she offer?',
+    effects: ['“I’ll give you 12.” That is the 1,500,000 shares she already set aside.', 'The price goes back to $2.00.', 'Founders: back to 60%.', 'The plan was worth 7 points of the company, about $1.8M on paper.'],
+    term: 'Size the pool to a hiring plan', cap: { safe: true, pool: 12, seed: true } },
+  { id: 7, act: 1, when: 'Year 2', short: 'The seed closes',
+    label: 'The seed round closes.',
+    ask: 'The angels’ SAFE turns into shares today. WVC pays $2.00 a share. What did the angels pay?',
+    effects: ['$10M cap ÷ 10,000,000 shares = $1.00 a share. The angels get 1,000,000 shares.', 'WVC: $5M ÷ $2.00 = 2,500,000 shares', '12,500,000 shares in all. The founders’ 60% is worth $15M on paper.', 'The angels and WVC both hold preferred stock. That matters at a sale.'],
+    term: 'Preferred stock', hist: false, cap: { safe: true, pool: 12, seed: true, closed: true } },
+  { id: 8, act: 1, when: 'Year 2', short: 'Sam’s options',
+    label: 'Sam, engineer #1, gets options on 1% of the company.',
+    ask: '1% of 12,500,000 shares. Where do Sam’s shares come from?',
+    effects: ['125,000 options, out of the pool.', 'Sam’s price is $0.50 a share.', 'Nobody else’s percentage moves. The pool was already counted.'],
+    term: 'Stock option · Strike price', hist: false, cap: { safe: true, pool: 12, seed: true, closed: true, sam: true } },
+
+  { id: 9, act: 2, when: 'Year 5', short: 'A $6M offer', sale: 6,
+    label: 'Three years later a buyer offers $6M.',
+    ask: 'The founders own 60%. What do they get?',
+    effects: ['WVC takes its $5M back.', 'The angels take their $1M back.', 'The founders get nothing. Neither does Sam.', 'Preferred stock gets its money back before the common stock gets a dollar.'],
+    term: 'Liquidation preference' },
+  { id: 10, act: 2, when: 'Year 5', short: 'A $15M offer', sale: 15,
+    label: 'A better offer: $15M.',
+    ask: 'WVC owns 20%. What does WVC take?',
+    effects: ['WVC: $5M back beats converting, which pays about $3M. That is 33% of the price.', 'The angels: $1M either way. They break even.', 'The founders own 60% and get 50%: $7.5M.', 'Sam’s options: $62,500.'],
+    term: '1x, non-participating' },
+  { id: 11, act: 2, when: 'Year 5', short: 'A $25M offer', sale: 25,
+    label: 'The price WVC paid for: $25M.',
+    ask: 'Does WVC take its money back, or convert to common stock?',
+    effects: ['$5M either way. This is the line.', 'From here up, everyone gets their percent.', 'Founders: $15M, 60% of the price.'],
+    term: 'Conversion' },
+  { id: 12, act: 2, when: 'Year 5', short: 'A $60M offer', sale: 60,
+    label: 'The good one: $60M.',
+    ask: 'What does WVC take now?',
+    effects: ['WVC converts: 20% of $60M is $12M.', 'The angels: $4.8M on a $1M check.', 'Founders: $36M. Sam: $537,500.', 'At this price the preference doesn’t change anyone’s check.'],
+    term: 'The terms matter most in an ordinary sale' },
+  { id: 13, act: 2, when: 'What if', short: 'One word: participating', sale: 15, participating: true,
+    label: 'Same $15M sale. One word is added to the term sheet: participating.',
+    ask: 'WVC takes its $5M back and then shares in what is left. What does that cost the founders?',
+    effects: ['WVC: $5M + $1.96M = $6.96M. 46% of the price.', 'Founders: $5.87M, not $7.5M.', 'Sam: $35,326, not $62,500.', 'Rare today: 97% of 2026 deals are non-participating (Wilson Sonsini). If you see it, push back.'],
+    term: 'Participating preferred' },
+  { id: 14, act: 2, when: 'Your turn', short: 'Your turn', sale: 15, free: true,
+    label: 'Your turn. Drag the price and flip the switches.',
+    ask: 'At what price are Sam’s options worth nothing?',
+    effects: ['Below $10.5M the common stock gets less than $0.50 a share, so Sam’s options are worth nothing.', 'Below $6M the founders get nothing.', 'Above $25M everyone gets their percent.', 'Before you sign, run the sale at a small number.'],
+    term: 'Run the sale at a small number' },
+];
+
+// Fold the ladder up to the cursor into one view of the world.
+function derive(cursor) {
+  let cap = null, sale = null, participating = false, free = false, act = 1, history = [];
+  for (let i = 0; i < cursor; i++) {
+    const ev = EVENTS[i];
+    if (ev.cap) { cap = ev.cap; if (ev.hist !== false) history.push(ev); }
+    if (ev.sale != null) { sale = ev.sale; participating = !!ev.participating; free = !!ev.free; }
+    act = ev.act;
+  }
+  return { cap, sale, participating, free, act, history };
+}
+
+function selfTest() {
+  const near = (a, b, t) => Math.abs(a - b) <= (t || 0.5);
+  const c = capModel({ safe: true, pool: 12, seed: true, closed: true });
+  const c20 = capModel({ safe: true, pool: 20, seed: true });
+  const w = (x, p) => waterfall(c, x * 1e6, p);
+  const checks = [
+    near(c.total, 12500000), near(c.price, 2, 1e-9), near(c.angels, 1000000), near(c.seed, 2500000),
+    near(c20.price, 1.7647, 1e-3), near(c20.founders / c20.total, 0.5294, 1e-3),
+    near(w(6).founders, 0), near(w(6).seed, 5e6), near(w(6).ang, 1e6),
+    near(w(15).seed, 5e6), near(w(15).founders, 7.5e6), near(w(15).sam, 62500), near(w(15).ang, 1e6),
+    near(w(25).seed, 5e6), near(w(25).founders, 15e6), near(w(25).ang, 2e6),
+    near(w(60).seed, 12e6), near(w(60).founders, 36e6), near(w(60).sam, 537500), near(w(60).ang, 4.8e6),
+    near(w(15, true).seed, 6956522, 1), near(w(15, true).founders, 5869565, 1), near(w(15, true).sam, 35326, 1),
+    near(w(10.5).sam, 0), near(w(10).founders, 3333333, 1),
+  ];
+  [3, 6, 8, 10, 15, 20, 25, 40, 60, 100].forEach((x) => [false, true].forEach((p) => {
+    const r = w(x, p); checks.push(near(r.seed + r.ang + r.founders + r.team, x * 1e6, 1));
+  }));
+  return checks.every(Boolean);
+}
+// @@CORE-END@@
+
+/* ============================================================
+   RENDER: everything below draws from derived state.
+   ============================================================ */
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const state = { cursor: 0, armed: false, mode: 'facilitate', manual: null };
+
+  const fmtN = (n) => Math.round(n).toLocaleString('en-US');
+  const fmtPct = (p) => { const v = Math.round(p * 1000) / 10; return (Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1)) + '%'; };
+  const fmtPrice = (p) => '$' + p.toFixed(2);
+  function fmtMoney(v) {
+    if (v < 0.5) return '$0';
+    if (v < 1e6) return '$' + fmtN(v);
+    const m = v / 1e6, one = Math.round(m * 10) / 10;
+    return '$' + (Math.abs(m - one) < 0.005 ? one.toFixed(1) : m.toFixed(2)) + 'M';
+  }
+  const fmtX = (x) => '$' + (Math.abs(x - Math.round(x)) < 0.01 ? Math.round(x) : x.toFixed(1)) + 'M';
+  const xToPos = (x) => Math.round(Math.sqrt(x / 100) * 1000);
+  const posToX = (p) => Math.max(1, Math.round(100 * Math.pow(p / 1000, 2) * 2) / 2);
+
+  /* ---------- what is on the board right now ---------- */
+  function view() {
+    const d = derive(state.cursor);
+    const next = EVENTS[state.cursor];
+    const v = { d, next, cap: d.cap ? capModel(d.cap) : null, prevCap: null, sale: d.sale, participating: d.participating, pool20: false, veiled: false };
+    if (state.cursor > 1) { const p = derive(state.cursor - 1).cap; v.prevCap = p ? capModel(p) : null; }
+    v.inSale = d.act === 2 || (state.armed && next && next.act === 2);
+    if (state.armed && next && next.sale != null) { v.sale = next.sale; v.participating = !!next.participating; v.veiled = true; }
+    if (state.manual) {
+      if (state.manual.sale != null) v.sale = state.manual.sale;
+      if (state.manual.participating != null) v.participating = state.manual.participating;
+      if (state.manual.pool20) { v.pool20 = true; v.cap = capModel({ safe: true, pool: 20, seed: true, closed: true, sam: true }); }
+    }
+    v.unlocked = v.inSale && !v.veiled;        // slider and presets
+    v.switches = v.unlocked && (d.free || state.mode === 'explore');
+    return v;
+  }
+
+  /* ---------- cap table ---------- */
+  function renderCap(v, animate) {
+    const c = v.cap, p = v.prevCap;
+    const chips = [
+      ['Total shares', c ? (c.safe && !c.hasPool ? fmtN(c.founders) + ' + SAFE' : fmtN(c.total)) : '—'],
+      ['Price a share', c && c.price ? fmtPrice(c.price) : '—'],
+      [c && c.post ? 'Post-money value' : (c && c.safe ? 'SAFE cap' : 'Company value'), c && c.post ? '$25M' : (c && c.safe ? '$10M' : '—')],
+      ['Founders, on paper', c && c.post ? fmtMoney(c.founders / c.total * c.post) : '—'],
+    ];
+    $('#chips').innerHTML = chips.map((x) => '<div class="chip"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div></div>').join('');
+
+    const T = c ? c.total : 1, PT = p ? p.total : 1;
+    const rows = [
+      { key: 'dana', nm: 'Dana', kd: 'CEO · common stock', col: 'var(--c-founders)', sh: c && c.dana, on: !!c },
+      { key: 'marcus', nm: 'Marcus', kd: 'CTO · common stock', col: '#3A5378', sh: c && c.marcus, on: !!c },
+      { key: 'founders', nm: 'Founders together', kd: '', col: 'var(--c-founders)', sh: c && c.founders, on: !!c, sub: true },
+      { key: 'angels', nm: 'The angels', col: 'var(--c-angels)', sh: c && c.angels, on: c && c.safe,
+        kd: c && c.closed ? 'Preferred · paid $1.00 a share' : 'SAFE · $1M in · no shares yet', hideShares: !(c && c.closed), pending: c && c.safe && !c.closed },
+      { key: 'pool', nm: 'Option pool', col: 'var(--c-team)', sh: c && c.pool, on: c && c.hasPool,
+        kd: c && c.sam ? '125,000 granted to Sam at $0.50' : 'Set aside for the team' },
+      { key: 'seed', nm: 'Seed investors', col: 'var(--c-seed)', sh: c && c.seed, on: c && c.hasSeed,
+        kd: c && c.closed ? 'WVC · preferred · paid ' + fmtPrice(c.price) + ' a share' : 'WVC · term sheet · $5M at $20M pre', hideShares: !(c && c.closed), pending: c && c.hasSeed && !c.closed },
+    ];
+    $('#rows').innerHTML = rows.map((r) => {
+      const pct = r.on ? r.sh / T : 0;
+      const was = p && p[r.key] > 0 ? p[r.key] / PT : null;
+      let delta = '';
+      if (animate && r.on && was != null && Math.abs(was - pct) > 0.0005) delta = '<small class="' + (pct > was ? 'up' : '') + '">was ' + fmtPct(was) + '</small>';
+      const changed = animate && r.on && (was == null || Math.abs(was - pct) > 0.0005 || (r.key === 'pool' && c.sam && !(p && p.sam)) || ((r.key === 'angels' || r.key === 'seed') && c.closed && !(p && p.closed)));
+      return '<div class="row' + (r.sub ? ' sub' : '') + (r.on ? '' : ' dormant') + (r.pending ? ' pending' : '') + (changed ? ' flash' : '') + '" data-key="' + r.key + '">' +
+        '<div class="who"><span class="sw" style="background:' + r.col + '"></span><div><div class="nm">' + r.nm + '</div>' + (r.kd ? '<div class="kd">' + r.kd + '</div>' : '') + '</div></div>' +
+        '<div class="sh">' + (r.on && !r.hideShares ? fmtN(r.sh) : '—') + '</div>' +
+        '<div class="pc">' + (r.on ? fmtPct(pct) : '—') + delta + '</div>' +
+        '<div class="barwrap"><div class="bar" style="background-color:' + r.col + ';width:' + (animate && was != null ? was * 100 : (animate ? 0 : pct * 100)) + '%" data-w="' + pct * 100 + '"></div></div>' +
+        '</div>';
+    }).join('');
+    if (animate) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('#rows .bar').forEach((b) => { b.style.width = b.dataset.w + '%'; });
+      }));
+      setTimeout(() => document.querySelectorAll('#rows .row.flash').forEach((r) => r.classList.remove('flash')), 1500);
+    }
+  }
+
+  /* ---------- the founders' share, step by step ---------- */
+  function renderHist(v) {
+    const h = v.d.history;
+    if (!h.length) { $('#hist-body').innerHTML = '<div class="empty">Each event adds a line here. Watch what happens to the founders’ share as the money comes in.</div>'; return; }
+    $('#hist-body').innerHTML = h.map((ev, i) => {
+      const c = capModel(ev.cap), T = c.total;
+      const seg = (n, col) => n ? '<i style="width:' + (n / T * 100) + '%;background:' + col + '"></i>' : '';
+      return '<div class="hrow' + (ev.flag === 'ask' ? ' ask' : '') + '"' + (i < h.length - 1 ? ' style="animation:none"' : '') + '>' +
+        '<div class="hl">' + ev.short + '<small>' + ev.when + '</small></div>' +
+        '<div class="stack">' + seg(c.founders, 'var(--c-founders)') + seg(c.angels, 'var(--c-angels)') + seg(c.pool, 'var(--c-team)') + seg(c.seed, 'var(--c-seed)') + '</div>' +
+        '<div class="hp">' + fmtPct(c.founders / T) + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- the sale ---------- */
+  function renderSale(v, animate) {
+    const cap = v.cap, X = v.sale * 1e6, r = waterfall(cap, X, v.participating), bp = breakpoints(cap, v.participating);
+    $('#price').textContent = fmtX(v.sale);
+    const slider = $('#slider');
+    slider.value = xToPos(v.sale); slider.disabled = !v.unlocked;
+    document.querySelectorAll('#presets button').forEach((b) => { b.disabled = !v.unlocked; b.classList.toggle('on', Math.abs(+b.dataset.x - v.sale) < 0.01); });
+    $('#sw-part').classList.toggle('locked', !v.switches); $('#sw-pool').classList.toggle('locked', !v.switches);
+    $('#ck-part').checked = v.participating; $('#sw-part').classList.toggle('on', v.participating);
+    $('#ck-pool').checked = v.pool20; $('#sw-pool').classList.toggle('on', v.pool20);
+
+    // zones on the slider (same square-root scale as the thumb)
+    const z1 = Math.sqrt(bp.floor / 1e8) * 100, z2 = bp.line ? Math.sqrt(bp.line / 1e8) * 100 : 100;
+    $('#zones').innerHTML = '<i class="z1" style="width:' + z1 + '%"></i><i class="z2" style="width:' + (z2 - z1) + '%"></i><i class="z3" style="width:' + (100 - z2) + '%"></i>';
+    $('#zonecap').innerHTML = '<span style="width:' + z1 + '%">Under ' + fmtMoney(bp.floor).replace('.0', '') + ': founders get $0</span>' +
+      '<span style="width:' + (z2 - z1) + '%">' + (bp.line ? 'The preference decides' : 'WVC gets its money back and its percent at every price') + '</span>' +
+      (bp.line ? '<span style="width:' + (100 - z2) + '%">Over ' + fmtMoney(bp.line).replace('.0', '') + ': everyone gets their percent</span>' : '');
+
+    $('#sale').classList.toggle('veiled', v.veiled);
+    if (v.veiled) { $('#saleveil').innerHTML = '<small>' + fmtX(v.sale) + ' sale' + (v.participating ? ' · participating' : '') + '</small>' + v.next.ask; return; }
+
+    const T = cap.total, a = animate ? ' anim' : '';
+    const parts = [
+      { k: 'Seed investors (WVC)', v: r.seed, own: cap.seed / T, col: 'var(--c-seed)' },
+      { k: 'The angels', v: r.ang, own: cap.angels / T, col: 'var(--c-angels)' },
+      { k: 'Founders', v: r.founders, own: cap.founders / T, col: 'var(--c-founders)' },
+      { k: 'The team’s options', v: r.team, own: cap.pool / T, col: 'var(--c-team)' },
+    ];
+    const bar = '<div class="moneybar' + a + '">' + parts.map((p) => p.v > 0.5 ? '<i style="width:' + (p.v / X * 100) + '%;background:' + p.col + '">' + (p.v / X > 0.07 ? fmtPct(p.v / X) : '') + '</i>' : '').join('') + '</div>';
+    const owns = '<div class="owns' + a + '">' + parts.map((p) => '<div class="own' + (p.v < 0.5 ? ' zero' : '') + '" style="border-top-color:' + p.col + '"><div class="k">' + p.k + '</div><div class="g">' + fmtMoney(p.v) + '</div><div class="o">Owns <b>' + fmtPct(p.own) + '</b><br>Gets <b>' + fmtPct(p.v / X) + '</b> of the price</div></div>').join('') + '</div>';
+
+    // step 1: the seed round
+    let s1;
+    if (r.short) {
+      s1 = '<div class="opt win"><b>' + fmtMoney(r.seed) + '</b>Not enough to pay everyone back. WVC gets $5 of every $6.</div>';
+    } else if (v.participating) {
+      s1 = '<div class="opt win"><b>' + fmtMoney(SEED_AMT) + '</b>Money back</div><div class="opt plus"><b>+ ' + fmtMoney(r.seedExtra) + '</b>And then its share of what is left</div>';
+    } else {
+      const tie = Math.abs(r.seedBack - r.seedConv) < 1, conv = r.sconv && !tie;
+      s1 = '<div class="opt' + (!conv ? ' win' : '') + '"><b>' + fmtMoney(r.seedBack) + '</b>Take the money back</div>' +
+           '<div class="opt' + (conv || tie ? ' win' : '') + '"><b>' + fmtMoney(r.seedConv) + '</b>Or convert to common stock</div>';
+    }
+    // step 2: the angel round
+    let s2;
+    if (r.short) {
+      s2 = '<div class="opt win"><b>' + fmtMoney(r.ang) + '</b>The angels get $1 of every $6.</div>';
+    } else {
+      const tie = Math.abs(r.angBack - r.angConv) < 1, conv = r.aconv && !tie;
+      s2 = '<div class="opt' + (!conv ? ' win' : '') + '"><b>' + fmtMoney(r.angBack) + '</b>Take the money back</div>' +
+           '<div class="opt' + (conv || tie ? ' win' : '') + '"><b>' + fmtMoney(r.angConv) + '</b>Or convert to common stock</div>';
+    }
+    const step = (n, col, h, t, res, body, d) => '<div class="stp' + (animate ? ' anim ' + d : '') + '" style="border-left-color:' + col + '"><div><div class="h">' + n + ' · ' + h + '</div><div class="t">' + t + '</div></div><div class="res">' + res + '</div>' + body + '</div>';
+    const steps = '<div class="steps">' +
+      step(1, 'var(--c-seed)', 'The seed round', 'WVC and the seed investors <small>· put in $5M · own ' + fmtPct(cap.seed / T) + '</small>', fmtMoney(r.seed) + '<small>' + fmtPct(r.seed / X) + ' of the price</small>', '<div class="choice">' + s1 + '</div>', 'd1') +
+      step(2, 'var(--c-angels)', 'The angel round', 'The four angels <small>· put in $1M · own ' + fmtPct(cap.angels / T) + '</small>', fmtMoney(r.ang) + '<small>' + fmtPct(r.ang / X) + ' of the price</small>', '<div class="choice">' + s2 + '</div>', 'd2') +
+      step(3, 'var(--c-founders)', 'The founders’ round', 'Founders and the team <small>· common stock · what is left</small>', fmtMoney(r.commonLeft) + '<small>' + fmtPrice(r.pps) + ' a share</small>',
+        '<div class="calc">' + (r.commonLeft < 0.5 ? 'Nothing is left for the common stock.' : fmtMoney(r.commonLeft) + ' ÷ ' + fmtN(r.commonShares) + ' shares and options = <span class="pp">' + fmtPrice(r.pps) + ' a share</span>') +
+        '<div class="pay"><div><b>' + fmtMoney(r.dana) + '</b>Dana · 4,500,000 shares</div><div><b>' + fmtMoney(r.marcus) + '</b>Marcus · 3,000,000 shares</div><div class="sam"><b>' + fmtMoney(r.sam) + '</b>Sam · 125,000 options at $0.50</div></div></div>', 'd3') +
+      '</div>';
+    $('#salebody').innerHTML = bar + owns + steps;
+  }
+
+  /* ---------- stage card and feed ---------- */
+  function renderStage(v) {
+    const card = $('#stage-card'), next = v.next, last = state.cursor > 0 ? EVENTS[state.cursor - 1] : null;
+    const btn = $('#btn-main');
+    if (state.armed && next) {
+      card.innerHTML = '<div class="eyebrow">Event ' + next.id + ' of ' + EVENTS.length + ' · ' + next.when + '</div><h2>' + next.label + '</h2><div class="predict">' + next.ask + '</div><div class="done-note">Take answers from the room. Then reveal.</div>';
+      btn.textContent = 'Reveal'; btn.disabled = false;
+    } else if (last) {
+      card.innerHTML = '<div class="eyebrow">Event ' + last.id + ' of ' + EVENTS.length + ' · ' + last.when + '</div><h2>' + last.label + '</h2><ul class="effects">' + last.effects.map((e) => '<li>' + e + '</li>').join('') + '</ul><span class="term-tag">' + last.term + '</span>' +
+        (next ? '' : '<div class="done-note">That is the whole deal. Keep dragging the price, or reset and run it again.</div>');
+      btn.textContent = next ? (next.act !== last.act ? 'Now sell the company' : 'Next event') : 'Done'; btn.disabled = !next;
+    } else {
+      card.innerHTML = '<div class="eyebrow">Before the first share</div><h2>One company. Three rounds of money. Then a sale.</h2><div class="done-note" style="margin-top:0;padding-top:0;font-size:.92rem;color:#D6DDE6">Callowhill answers the phone for home-service contractors. You call a plumber at night and nobody picks up, so you call the next one. Callowhill picks up.<br><br>Build the cap table one event at a time. Then sell the company and see who gets paid.</div>';
+      btn.textContent = 'First event'; btn.disabled = false;
+    }
+    $('#btn-back').disabled = state.cursor === 0 && !state.armed;
+  }
+
+  function renderFeed() {
+    let html = '', act = 0;
+    EVENTS.forEach((ev, i) => {
+      if (ev.act !== act) { act = ev.act; html += '<div class="act">' + ACTS[act] + '</div>'; }
+      const done = i < state.cursor, cur = i === state.cursor && state.armed;
+      const hide = !done && !cur && state.mode === 'facilitate';
+      html += '<div class="ev' + (done ? ' done' : '') + (cur ? ' cur' : '') + (hide ? ' hid' : '') + '"><span class="n">' + (done ? '✓' : ev.id) + '</span><span class="t">' + (hide ? '•••' : ev.short) + '</span></div>';
+    });
+    $('#feed').innerHTML = html;
+    const cur = document.querySelector('#feed .ev.cur') || [...document.querySelectorAll('#feed .ev.done')].pop();
+    if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+  }
+
+  function render(animate) {
+    const v = view();
+    renderCap(v, animate && !v.inSale);
+    $('#hist').style.display = v.inSale ? 'none' : '';
+    $('#sale').style.display = v.inSale ? '' : 'none';
+    if (v.inSale) renderSale(v, animate); else renderHist(v);
+    renderStage(v); renderFeed();
+  }
+
+  /* ---------- actions ---------- */
+  function post() { state.cursor++; state.armed = false; state.manual = null; render(true); }
+  function advance() {
+    if (state.cursor >= EVENTS.length) return;
+    if (state.mode === 'explore' || state.armed) { post(); return; }
+    state.armed = true; state.manual = null; render(false);
+  }
+  function stepBack() {
+    if (state.armed) state.armed = false;
+    else if (state.cursor > 0) state.cursor--;
+    else return;
+    state.manual = null; render(false);
+  }
+  let resetArmed = null;
+  function reset() {
+    const btn = $('#btn-reset');
+    if (!resetArmed) { btn.textContent = 'Sure?'; resetArmed = setTimeout(() => { resetArmed = null; btn.textContent = 'Reset'; }, 2500); return; }
+    clearTimeout(resetArmed); resetArmed = null; btn.textContent = 'Reset';
+    state.cursor = 0; state.armed = false; state.manual = null; render(false);
+  }
+  function setMode(m) {
+    state.mode = m; state.armed = false;
+    $('#mode-fac').classList.toggle('active', m === 'facilitate'); $('#mode-exp').classList.toggle('active', m === 'explore');
+    render(false);
+  }
+  function manual(patch) {
+    const v = view(); if (!v.unlocked) return;
+    state.manual = Object.assign({ sale: v.sale, participating: v.participating, pool20: v.pool20 }, state.manual || {}, patch);
+    const v2 = view(); renderCap(v2, false); renderSale(v2, false);
+  }
+
+  /* ---------- wiring ---------- */
+  $('#btn-main').addEventListener('click', advance);
+  $('#btn-back').addEventListener('click', stepBack);
+  $('#btn-reset').addEventListener('click', reset);
+  $('#mode-fac').addEventListener('click', () => setMode('facilitate'));
+  $('#mode-exp').addEventListener('click', () => setMode('explore'));
+  $('#slider').addEventListener('input', (e) => manual({ sale: posToX(+e.target.value) }));
+  document.querySelectorAll('#presets button').forEach((b) => b.addEventListener('click', () => manual({ sale: +b.dataset.x })));
+  $('#ck-part').addEventListener('change', (e) => manual({ participating: e.target.checked }));
+  $('#ck-pool').addEventListener('change', (e) => manual({ pool20: e.target.checked }));
+  document.addEventListener('keydown', (e) => {
+    const t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;      // the slider keeps its own arrow keys
+    if (t === 'BUTTON' && e.key === ' ') return;        // a focused button handles its own space bar
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); advance(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepBack(); }
+  });
+
+  if (!selfTest() && window.console) console.error('Callowhill self-test failed: the numbers on screen may be wrong.');
+  window.__callowhill = { state, selfTest, capModel, waterfall, derive, EVENTS };
+  render(false);
+})();
+</script>
+</body>
+</html>
