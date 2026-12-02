@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitler MBA · S15 · Building Your Organization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A41; --navy-deep:#111D2E; --ivory:#F7F3E9; --gold:#C9A227; --gold-soft:#D9BC5F;
+    --ink:#22303F; --muted:#6B7684; --red:#B3402F; --green:#2E7D5B;
+    --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans:'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--navy-deep);font-family:var(--sans);color:var(--ink);overflow:hidden}
+  .deck{position:relative;width:100vw;height:100vh}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:4vh 5.5vw;background:var(--ivory)}
+  .slide.active{display:flex}
+  .slide.dark{background:var(--navy);color:var(--ivory)}
+  .slide.dark .eyebrow{color:var(--gold-soft)}
+  .slide.dark h2{color:var(--ivory)}
+  .slide.dark .muted{color:#9AA6B5}
+
+  .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2vh}
+  h1{font-family:var(--serif);font-weight:600;color:var(--ivory);line-height:1.04}
+  h2{font-family:var(--serif);font-weight:600;color:var(--navy);font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.1;margin-bottom:1.8vh}
+  .muted{color:var(--muted)}
+  .rule{height:2px;background:var(--gold);width:64px;margin:1.5vh 0 2.2vh;border:0}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .footer{display:flex;justify-content:space-between;align-items:center;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:1.4vh;border-top:1px solid rgba(107,118,132,.25)}
+  .slide.dark .footer{border-top-color:rgba(247,243,233,.18);color:#8D99A9}
+  .counter{font-variant-numeric:tabular-nums}
+
+  .step{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+  .step.shown{opacity:1;transform:none}
+
+  .slide > *{width:100%;max-width:1280px;margin-left:auto;margin-right:auto}
+  .slide.wide > *{max-width:1580px}
+
+  .cols{display:flex;gap:2.4vw;align-items:stretch}
+  .col{flex:1;min-width:0}
+  .card{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2.2vh 1.6vw;box-shadow:0 1px 3px rgba(17,29,46,.06)}
+  .slide.dark .card{background:rgba(247,243,233,.06);border-color:rgba(247,243,233,.16);box-shadow:none}
+  .card.lit{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+  .card.dim{opacity:.55}
+  .boxtitle{font-family:var(--serif);font-weight:700;font-size:clamp(1.25rem,2vw,1.7rem);color:var(--navy);line-height:1.15;margin-bottom:1vh}
+  .slide.dark .boxtitle{color:var(--ivory)}
+  .kicker{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.6vh}
+  .read{font-size:clamp(.95rem,1.45vw,1.22rem);line-height:1.5;color:var(--ink)}
+  .slide.dark .read{color:#D6DDE6}
+  .read strong{color:var(--navy)}
+  .slide.dark .read strong{color:var(--ivory)}
+  .big{font-family:var(--serif);font-size:clamp(1.5rem,2.9vw,2.6rem);line-height:1.25;color:var(--navy);font-weight:500}
+  .slide.dark .big{color:var(--ivory)}
+  .big .g{color:var(--gold)}
+  .slide.dark .big .g{color:var(--gold-soft)}
+  .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.1vw,1.7rem);line-height:1.35;color:var(--navy)}
+  .slide.dark .quote{color:var(--ivory)}
+
+  ul.mini{list-style:none}
+  ul.mini li{position:relative;padding:.55vh 0 .55vh 1.35em;font-size:clamp(.95rem,1.45vw,1.2rem);line-height:1.45}
+  ul.mini li::before{content:"";position:absolute;left:0;top:.8em;width:.55em;height:2px;background:var(--gold)}
+
+  .kv{display:flex;gap:1vw;padding:.7vh 0;border-bottom:1px solid rgba(107,118,132,.16);font-size:clamp(.95rem,1.4vw,1.15rem);line-height:1.45}
+  .kv:last-child{border-bottom:0}
+  .kv .k{flex:0 0 7.5em;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:.35em}
+  .kv .v{flex:1;color:var(--ink)}
+  .kv .v strong{color:var(--navy)}
+
+  .ask{background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.45);border-radius:10px;padding:1.5vh 1.4vw}
+  .ask .al{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6d14;font-weight:700;margin-bottom:.5vh}
+  .slide.dark .ask .al{color:var(--gold-soft)}
+  .ask p{font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.45;color:var(--ink)}
+  .slide.dark .ask p{color:#E6E1D4}
+
+  .sourcestrip{background:#FDFBF5;border:1px solid rgba(201,162,39,.45);border-radius:8px;padding:1.1vh 1vw}
+  .slide.dark .sourcestrip{background:rgba(247,243,233,.05);border-color:rgba(217,188,95,.4)}
+  .sslabel{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.5vh}
+  .ssbody{font-size:clamp(.82rem,1.15vw,1rem);line-height:1.5;color:var(--ink)}
+  .slide.dark .ssbody{color:#C9D2DE}
+
+  /* five-across cards */
+  .five{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+  .five .card{padding:2vh 1vw;display:flex;flex-direction:column;gap:.6vh}
+  .five .n{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,2.4vw,2.1rem);color:var(--gold);line-height:1}
+  .five .t{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);line-height:1.35;min-height:2.7em}
+  .five .m{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.3;color:var(--navy);margin-top:auto}
+
+  /* journey strip */
+  .journey{display:grid;grid-template-columns:repeat(5,1fr);gap:.8vw;align-items:stretch}
+  .stage{background:#fff;border:1px solid rgba(107,118,132,.2);border-top:5px solid var(--gold);border-radius:10px;padding:1.8vh 1vw;display:flex;flex-direction:column;gap:.8vh}
+  .stage .sn{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .stage .st{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,1.9vw,1.6rem);color:var(--navy);line-height:1.1}
+  .stage .sm{font-size:clamp(.88rem,1.25vw,1.05rem);line-height:1.45;color:var(--ink)}
+  .stage .sj{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:auto;padding-top:.6vh}
+
+  /* equation row */
+  .eqrow{display:flex;align-items:stretch;justify-content:center;gap:1.3vw}
+  .eqstat{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2.6vh 1.4vw;text-align:center;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .eqstat .v{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.2vw,3.5rem);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+  .eqstat .k{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:1.1vh;line-height:1.5}
+  .eqstat .n{font-size:.8rem;color:var(--muted);margin-top:.6vh;line-height:1.45}
+  .eqop{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.4rem);color:var(--gold);font-weight:600;flex:none;display:flex;align-items:center}
+  .eqstat.answer{background:rgba(201,162,39,.12);border-color:rgba(201,162,39,.5)}
+  .eqstat.answer .v,.eqstat.answer .k{color:var(--gold)}
+
+  .teach{display:flex;gap:2.8vw;align-items:center;width:100%}
+  .teach .left{flex:1.1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2vh}
+  .teach .right{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  svg text{font-family:var(--sans)}
+  svg .serif{font-family:var(--serif)}
+
+  .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:.8vw}
+  .tool{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:8px;padding:1.3vh .9vw;font-size:clamp(.82rem,1.15vw,1rem);line-height:1.4;color:var(--ink)}
+  .tool b{display:block;color:var(--navy);font-weight:600;margin-bottom:.3vh}
+
+  /* facilitator notes overlay (N key) */
+  .notes{display:none}
+  .notesbox{position:fixed;right:0;top:0;bottom:0;width:38vw;background:rgba(17,29,46,.96);color:#E6E1D4;padding:3vh 2vw;overflow:auto;z-index:100;font-size:.9rem;line-height:1.55;border-left:3px solid var(--gold);display:none}
+  .notesbox.on{display:block}
+  .notesbox h4{font-family:var(--serif);color:var(--gold-soft);font-size:1.3rem;margin-bottom:1vh}
+  .notesbox b{color:var(--gold-soft);font-weight:600}
+  .notesbox p{margin-bottom:1.2vh}
+  .hintbar{position:fixed;bottom:10px;right:14px;font-size:.6rem;color:#5c6b7d;letter-spacing:.1em;text-transform:uppercase;opacity:.5;z-index:50}
+  @media (prefers-reduced-motion: reduce){.step{transition:none}}
+
+  
+  /* ---- S11 additions ---- */
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}
+  .aud{background:#fff;border:1px solid rgba(107,118,132,.2);border-top:5px solid var(--gold);border-radius:10px;padding:2.2vh 1.4vw;display:flex;flex-direction:column;gap:1.2vh}
+  .aud .at{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,2.3vw,2rem);color:var(--navy);line-height:1.1}
+  .aud .aw{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  table.av{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;overflow:hidden}
+  table.av th,table.av td{padding:1.55vh 1.3vw;text-align:left;vertical-align:top;border-bottom:1px solid rgba(107,118,132,.16);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.35}
+  table.av tr:last-child th,table.av tr:last-child td{border-bottom:0}
+  table.av thead th{font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:700;color:var(--ivory);background:var(--navy)}
+  table.av thead th:first-child{background:#FBF8F0}
+  table.av tbody th{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;width:19%;padding-top:1.9vh}
+  table.av td{width:40.5%}
+
+  .strip{display:grid;grid-template-columns:repeat(9,1fr);gap:.5vw}
+  .strip .s{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:8px;padding:1.6vh .5vw;text-align:center;display:flex;flex-direction:column;gap:.7vh;min-height:16vh}
+  .strip .s .sn{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.9rem);color:var(--muted);line-height:1}
+  .strip .s .sl{font-size:clamp(.8rem,1.15vw,1rem);line-height:1.3;color:var(--ink);font-weight:500}
+  .strip .s.hot{border:2px solid var(--gold);background:rgba(201,162,39,.08)}
+  .strip .s.hot .sn{color:var(--gold)}
+  .bracket{display:grid;grid-template-columns:repeat(9,1fr);gap:.5vw;margin-top:1vh}
+  .bracket .b{grid-column:1 / span 4;border-top:3px solid var(--gold);padding-top:1vh;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#8a6d14;font-weight:700;text-align:center}
+  .bracket .b2{grid-column:5 / span 5;border-top:3px solid rgba(107,118,132,.35);padding-top:1vh;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center}
+
+  .yeses{display:grid;grid-template-columns:repeat(7,1fr);gap:.8vw}
+  .yes{background:rgba(247,243,233,.06);border:1px solid rgba(247,243,233,.18);border-radius:10px;padding:2.2vh .8vw;display:flex;flex-direction:column;gap:1.2vh;min-height:26vh}
+  .yes .yn{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.6vw,3.2rem);color:var(--gold-soft);line-height:1}
+  .yes .yt{font-family:var(--serif);font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.2;color:var(--ivory);font-weight:500}
+
+  .qs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw}
+  .qs .q{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2.4vh 1.2vw;display:flex;flex-direction:column;gap:1vh;min-height:24vh}
+  .qs .q .qn{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.4rem);color:var(--gold);line-height:1}
+  .qs .q .qt{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.2;color:var(--navy)}
+
+  .mad{font-family:var(--serif);font-size:clamp(1.05rem,1.75vw,1.5rem);line-height:1.75;color:var(--navy)}
+  .mad .bl{display:inline-block;border-bottom:2px solid var(--gold);min-width:6em;padding:0 .2em;color:var(--muted);font-family:var(--sans);font-size:.62em;letter-spacing:.04em;line-height:1.4;vertical-align:baseline}
+  .mad .fill{border-bottom:2px solid var(--gold);color:var(--navy);font-weight:600}
+  .mad .open{display:inline-block;border-bottom:2px dashed var(--muted);min-width:5em}
+
+  .stack{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;align-items:end}
+  .stack .d{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:1.8vh 1vw;display:flex;flex-direction:column;gap:.8vh;justify-content:flex-end}
+  .stack .d .dt{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,1.9vw,1.6rem);color:var(--navy);line-height:1.1}
+  .stack .d .dw{font-size:clamp(.85rem,1.2vw,1.02rem);line-height:1.4;color:var(--ink)}
+  .stack .d .dk{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  .seq{display:grid;grid-template-columns:repeat(4,1fr);gap:.9vw}
+  .seq .sq{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:1.5vh 1vw;display:flex;align-items:center;gap:.8vw;min-height:10vh}
+  .seq .sq .no{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.9rem);color:var(--muted);width:1.4em;flex:none;line-height:1}
+  .seq .sq .nm{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,1.85vw,1.6rem);color:var(--navy);line-height:1.1;flex:1}
+  .seq .sq.add{background:#ECE7DA;border:1px dashed #8a6d14}
+  .seq .sq.add .no{color:#8a6d14}
+  .seq .sq .tag{font-family:var(--serif);font-weight:700;font-size:clamp(1rem,1.6vw,1.35rem);color:var(--gold);white-space:nowrap}
+  .seq .sq .tag.step{transform:none}
+  .legend{display:flex;gap:2vw;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:1.4vh}
+  .legend span::before{content:"";display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.5em;vertical-align:-.1em;background:#fff;border:1px solid rgba(107,118,132,.4)}
+  .legend span.a::before{background:#ECE7DA;border:1px dashed #8a6d14}
+
+  /* SOM gates */
+  .gates{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+  .gate{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:1.8vh 1vw;display:flex;flex-direction:column;gap:.7vh;transition:border-color .3s, box-shadow .3s, background .3s}
+  .gate .gn{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .gate .gt{font-family:var(--serif);font-weight:700;font-size:clamp(1.25rem,2vw,1.7rem);color:var(--navy);line-height:1.1}
+  .gate .gm{font-size:clamp(.82rem,1.15vw,.98rem);line-height:1.45;color:var(--ink);min-height:4.4em}
+  .gate .gv{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,3.8vw,3.2rem);line-height:1;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:auto}
+  .gate .gu{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .gate.bind{border:2px solid var(--gold);background:rgba(201,162,39,.10);box-shadow:0 0 0 4px rgba(201,162,39,.16)}
+  .gate.bind .gv{color:#8a6d14}
+  .gate.bind .gn::after{content:" · this one limits you";color:#8a6d14}
+  .ctl{display:flex;gap:2vw;align-items:center;flex-wrap:wrap;margin-top:1.6vh}
+  .knob{display:flex;align-items:center;gap:.8vw;background:#fff;border:1px solid rgba(107,118,132,.25);border-radius:999px;padding:.6vh .6vw .6vh 1.2vw}
+  .knob .kl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .knob .kv2{font-family:var(--serif);font-weight:700;font-size:clamp(1.1rem,1.7vw,1.45rem);color:var(--navy);min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums}
+  .knob button{font:inherit;font-size:1.2rem;width:2.1em;height:2.1em;border-radius:50%;border:1px solid rgba(201,162,39,.6);background:#FDFBF5;color:var(--navy);cursor:pointer;line-height:1}
+  .knob button:hover{background:rgba(201,162,39,.18)}
+  .somout{margin-left:auto;font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.7rem);color:var(--navy)}
+  .somout b{color:#8a6d14}
+
+  .ft{display:grid;grid-template-columns:1fr auto 1fr;gap:1.6vw;align-items:stretch}
+  .ft .box{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2.2vh 1.4vw}
+  .ft .box.to{border:2px solid var(--gold)}
+  .ft .arrow{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.4rem);color:var(--gold);display:flex;align-items:center}
+
+  .dd{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:1.2vw}
+  .dd .grp{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2vh 1.2vw}
+  .dd .grp .kicker{margin-bottom:1vh}
+  .dd li{list-style:none;position:relative;padding:.75vh 0 .75vh 1.35em;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.35;color:var(--ink)}
+  .dd li::before{content:"";position:absolute;left:0;top:1.15em;width:.55em;height:2px;background:var(--gold)}
+  .dd.no li::before{background:var(--red)}
+  .dd li i{display:block;font-family:var(--serif);font-size:.95em;color:var(--muted);margin-top:.2vh}
+  .fine{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+  .seq .sq .tag{opacity:0;transition:opacity .4s ease}
+  .seqtrig{height:0;margin:0;padding:0}
+  .seqtrig.shown + .seq .tag{opacity:1}
+
+  /* ---- sizing pass after render check ---- */
+  .slide.dark .kv{border-bottom-color:rgba(247,243,233,.14)}
+  .slide.dark .kv .k{color:#9AA6B5}
+  .slide.dark .kv .v{color:#E6E1D4}
+  .slide.dark .kv .v strong{color:var(--ivory)}
+  .strip .s{min-height:24vh;justify-content:center;gap:1.4vh}
+  .strip .s .sn{font-size:clamp(1.6rem,2.8vw,2.6rem)}
+  .strip .s .sl{font-size:clamp(.95rem,1.4vw,1.3rem)}
+  .bracket .b,.bracket .b2{font-size:.9rem}
+  .stack .d{padding:2.4vh 1.2vw}
+  .stack .d .dt{font-size:clamp(1.4rem,2.3vw,2rem)}
+  .stack .d .dw{font-size:clamp(1rem,1.45vw,1.25rem)}
+  .stack .d .dk{font-size:.78rem}
+  .seq{gap:1.1vw}
+  .seq .sq{min-height:15vh;padding:2vh 1.3vw}
+  .seq .sq .nm{font-size:clamp(1.35rem,2.3vw,2rem)}
+  .seq .sq .no{font-size:clamp(1.5rem,2.6vw,2.3rem)}
+  .seq .sq .tag{font-size:clamp(1.3rem,2.2vw,1.9rem)}
+  .legend{font-size:.85rem}
+  .mad{font-size:clamp(1.1rem,1.75vw,1.5rem) !important;line-height:1.85}
+  .mad .bl{font-size:.7em}
+  .dd li{font-size:clamp(1.15rem,1.8vw,1.55rem);padding:1.1vh 0 1.1vh 1.35em}
+  .dd .grp{padding:2.6vh 1.5vw}
+  .dd .grp .kicker{font-size:.8rem}
+  .tool{font-size:clamp(.95rem,1.4vw,1.2rem);padding:1.8vh 1.1vw}
+  .ft .box{padding:3vh 1.6vw}
+  .gate .gm{font-size:clamp(.9rem,1.3vw,1.1rem)}
+  .gate{padding:2.2vh 1.2vw;min-height:30vh}
+  .qs .q{min-height:28vh}
+  .qs .q .qt{font-size:clamp(1.35rem,2.3vw,2rem)}
+  table.av th,table.av td{padding:2vh 1.4vw;font-size:clamp(1.1rem,1.7vw,1.45rem)}
+  .aud{padding:3vh 1.6vw;min-height:30vh}
+  .aud .at{font-size:clamp(1.6rem,2.7vw,2.3rem)}
+  .yes{min-height:32vh}
+
+  /* ---- v2 round-1 edits ---- */
+  .ico{width:clamp(56px,6vw,96px);height:clamp(56px,6vw,96px);display:block;margin-bottom:1.2vh}
+  .aud ul.mini li{font-size:clamp(1.05rem,1.6vw,1.35rem)}
+  .aud .at{font-size:clamp(1.9rem,3.2vw,2.8rem)}
+  table.av thead th .hi{display:flex;align-items:center;gap:1vw}
+  table.av thead th svg{width:clamp(40px,4vw,64px);height:clamp(40px,4vw,64px);flex:none}
+
+  .chev{display:grid;grid-template-columns:3fr 1fr 2fr 3fr;gap:.6vw}
+  .phase{display:flex;flex-direction:column;gap:1vh}
+  .phase .ph{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:0 .3vw}
+  .phase .row{display:flex;gap:.4vw}
+  .phase .c{flex:1;background:#fff;border:1px solid rgba(107,118,132,.22);padding:2.4vh .6vw 2.4vh 1.4vw;min-height:22vh;display:flex;flex-direction:column;justify-content:center;gap:1vh;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%)}
+  .phase .c .n{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.3rem);color:var(--muted);line-height:1;padding-left:.6vw}
+  .phase .c .l{font-size:clamp(.9rem,1.35vw,1.2rem);line-height:1.25;font-weight:600;color:var(--ink);padding-left:.6vw;padding-right:1.4vw}
+  .pitchzone .c{background:var(--navy);border-color:var(--navy)}
+  .pitchzone .c .n{color:var(--gold-soft)}
+  .pitchzone .c .l{color:var(--ivory)}
+  .pitchzone .ph{color:#8a6d14}
+  .zonebar{display:grid;grid-template-columns:4fr 5fr;gap:.6vw;margin-top:1.6vh}
+  .zonebar div{padding-top:1vh;font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center}
+  .zonebar .z1{border-top:4px solid var(--gold);color:#8a6d14}
+  .zonebar .z2{border-top:4px solid rgba(107,118,132,.35);color:var(--muted)}
+
+  .ylist{display:flex;flex-direction:column;gap:.9vh;max-width:1100px}
+  .yrow{display:flex;align-items:center;gap:1.6vw;background:rgba(247,243,233,.06);border:1px solid rgba(247,243,233,.16);border-radius:10px;padding:1.2vh 1.6vw}
+  .yrow .yn{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--gold-soft);width:1.4em;line-height:1}
+  .yrow .yt{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.9rem);color:var(--ivory);font-weight:500}
+  .yrow .yk{margin-left:auto;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#9AA6B5;font-weight:700}
+
+  .docs{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+  .doc{background:#fff;border:1px solid rgba(107,118,132,.2);border-top:5px solid var(--gold);border-radius:10px;padding:2.4vh 1.2vw 0;display:flex;flex-direction:column;min-height:44vh}
+  .doc .dt{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,2.3vw,2rem);color:var(--navy);line-height:1.1;margin-bottom:1.2vh}
+  .doc ul.mini li{font-size:clamp(.98rem,1.4vw,1.2rem)}
+  .doc .sz{margin-top:auto;margin-left:-1.2vw;margin-right:-1.2vw;padding:1.4vh 1.2vw;background:#FBF8F0;border-top:1px solid rgba(107,118,132,.16);border-radius:0 0 10px 10px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#8a6d14}
+
+  table.yg{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;overflow:hidden}
+  table.yg th,table.yg td{border-bottom:1px solid rgba(107,118,132,.14);padding:.62vh .6vw;text-align:center;vertical-align:middle}
+  table.yg thead th{font-size:clamp(.62rem,.85vw,.78rem);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;background:#FBF8F0;line-height:1.25;padding:1.1vh .4vw}
+  table.yg thead th b{display:block;font-family:var(--serif);font-size:clamp(1.2rem,1.9vw,1.6rem);color:var(--gold);letter-spacing:0;line-height:1;margin-bottom:.3vh}
+  table.yg tbody th{text-align:left;font-family:var(--serif);font-weight:700;font-size:clamp(1.05rem,1.65vw,1.4rem);color:var(--navy);white-space:nowrap;padding-left:1.2vw}
+  table.yg tbody th span{display:inline-block;width:2em;color:var(--muted);font-weight:600}
+  table.yg tr.add th,table.yg tr.add td{background:#F3EEDF}
+  table.yg tr:last-child th,table.yg tr:last-child td{border-bottom:0}
+  .dot{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .4s ease;font-size:clamp(1rem,1.5vw,1.3rem);vertical-align:middle}
+  .ygtrig{height:0;margin:0;padding:0}
+  .ygtrig.shown + table .dot{opacity:1}
+
+  .tsr{display:flex;flex-direction:column;gap:1.4vh}
+  .tsr .r{display:flex;gap:1.4vw;align-items:center;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:1.6vh 1.4vw}
+  .tsr .r .ab{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--navy);width:2.6em;flex:none;line-height:1}
+  .tsr .r.som{border:2px solid var(--gold);background:rgba(201,162,39,.08)}
+  .tsr .r.som .ab{color:#8a6d14}
+  .tsr .r .nm{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.4vh}
+  .tsr .r .fx{font-size:clamp(1rem,1.5vw,1.28rem);line-height:1.4;color:var(--ink)}
+  .tsr .r .fx b{color:var(--navy)}
+
+  .gate .gt{font-size:clamp(1.5rem,2.5vw,2.15rem)}
+  .headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:2vw}
+  .headrow svg{width:clamp(90px,9vw,150px);height:auto;flex:none;margin-bottom:1vh}
+
+  .steps4{display:grid;grid-template-columns:1fr 1.25fr 1.5fr;gap:1.1vw}
+  .steps4 .card .kicker{font-size:.78rem}
+  .steps4 .card ul.mini li{font-size:clamp(.98rem,1.4vw,1.2rem)}
+  .moneyrow{display:flex;flex-direction:column;gap:.2vh}
+  .moneyrow .m{display:flex;justify-content:space-between;font-size:clamp(1rem,1.45vw,1.22rem);padding:.6vh 0;border-bottom:1px solid rgba(107,118,132,.14);font-variant-numeric:tabular-nums}
+  .moneyrow .m.t{border-bottom:0;border-top:2px solid var(--gold);font-weight:700;color:var(--navy);font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,1.8rem);padding-top:1vh}
+
+  .hw{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+  .hw .h{border-top:3px solid var(--gold-soft);padding-top:2vh}
+  .hw .h .n{font-family:var(--serif);font-weight:700;font-size:clamp(3rem,6vw,5rem);color:var(--gold-soft);line-height:1}
+  .hw .h .t{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,2.1rem);color:var(--ivory);line-height:1.2;margin-top:1vh}
+
+  .ft .box ul.mini li{font-size:clamp(1.1rem,1.7vw,1.45rem)}
+  .ft .box .kicker{font-size:.8rem}
+  .steps4 .card{padding:2.8vh 1.5vw}
+  .steps4 .card ul.mini li{font-size:clamp(1.08rem,1.6vw,1.38rem)}
+  .moneyrow .m{font-size:clamp(1.08rem,1.6vw,1.38rem)}
+  .tool b{font-size:clamp(1.05rem,1.55vw,1.32rem)}
+  .headrow svg{width:clamp(110px,11vw,180px)}
+
+  /* ---- round 2 ---- */
+  .chev{grid-template-columns:repeat(9,1fr) !important;align-items:end}
+  .chev .phase:nth-child(1){grid-column:span 3}
+  .chev .phase:nth-child(2){grid-column:span 1}
+  .chev .phase:nth-child(3){grid-column:span 2}
+  .chev .phase:nth-child(4){grid-column:span 3}
+  .phase .ph{min-height:2.8em;display:flex;align-items:flex-end;line-height:1.3}
+  .phase .row{gap:.6vw}
+  .phase .c{min-height:24vh;height:24vh}
+  .zonebar{grid-template-columns:4fr 5fr}
+  .ylist{gap:1.8vh}
+  .yrow{padding:1.5vh 1.6vw}
+  table.yg tr.add th,table.yg tr.add td{background:#FCF4DC}
+  table.yg tr.add th{box-shadow:inset 4px 0 0 var(--gold)}
+  table.yg tr.add th span{color:#8a6d14;font-weight:700}
+  .legend span.a::before{background:#FCF4DC;border:1px solid var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+
+  .pages{display:flex;gap:2vw;justify-content:center;align-items:flex-start;height:100%}
+  .pages img{height:74vh;max-width:46%;object-fit:contain;background:#fff;border:1px solid rgba(107,118,132,.25);box-shadow:0 6px 18px rgba(17,29,46,.14)}
+
+
+  /* ---- S12 additions ---- */
+  .capmap{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto auto auto minmax(10vh,1fr) auto;gap:0 .7vw}
+  .cm{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2.2vh .9vw;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:1.2vh;min-height:40vh}
+  .cm .cg{display:block}
+  .cm .cn{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,1.85vw,1.6rem);color:var(--navy);line-height:1.1;align-self:start}
+  .cm .cw{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .cm .cv{font-size:clamp(.95rem,1.35vw,1.18rem);line-height:1.4;color:var(--ink)}
+  .cm .cb{align-self:end;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6d14}
+  .cm.vc{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:rgba(201,162,39,.08)}
+  .riskbar{display:flex;justify-content:space-between;align-items:center;margin-top:1.6vh;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .riskbar .line{flex:1;height:3px;margin:0 1.2vw;background:linear-gradient(90deg,rgba(107,118,132,.3),var(--gold))}
+
+  .lpgp{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1.2vw;align-items:center}
+  .node{background:#fff;border:1px solid rgba(107,118,132,.2);border-top:5px solid var(--gold);border-radius:10px;padding:2.6vh 1.4vw;min-height:30vh;display:flex;flex-direction:column;gap:1vh}
+  .node .nt{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.4rem);color:var(--navy);line-height:1.05}
+  .node .nw{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .arr{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.4rem);color:var(--gold)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;margin-top:2.4vh}
+  .lpgp .node{min-height:24vh;padding:2vh 1.2vw}
+  .lpgp .node ul.mini li{font-size:clamp(.92rem,1.3vw,1.12rem);padding:.35vh 0 .35vh 1.35em}
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0}
+  .flow .fl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;white-space:nowrap}
+  .flow .arr{line-height:.9}
+  .flow .arr.back{color:var(--navy);opacity:.55}
+
+  .twenty{display:flex;gap:2.4vw;align-items:center}
+  .twenty .samimg{width:clamp(120px,11vw,190px);mix-blend-mode:multiply;flex:none}
+  .twenty .target{flex:0 0 31%;border:2px solid var(--gold);background:rgba(201,162,39,.08);padding:2vh 1.3vw}
+  .target .tv{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.8vw,3.2rem);color:#8a6d14;line-height:1}
+  .target .tl2{font-size:clamp(.92rem,1.3vw,1.12rem);line-height:1.45;margin-top:1vh;color:var(--ink)}
+  .target .tl2 b{color:var(--navy)}
+  .bignum{font-family:var(--serif);font-weight:700;font-size:clamp(3.4rem,7vw,6rem);line-height:.9;color:var(--navy)}
+  .bignum .g{color:var(--gold)}
+
+  .wf{display:grid;grid-template-columns:repeat(4,1fr);gap:.9vw}
+  .wf .card{padding:1.8vh 1vw}
+  .wf .kicker{font-size:.72rem}
+  .wf .amt{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--navy);line-height:1.1}
+  .wf .who{font-size:clamp(.9rem,1.3vw,1.1rem);color:var(--ink);line-height:1.4;margin-top:.6vh}
+  .tot{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;margin-top:1.6vh}
+  .tot .card{display:flex;align-items:baseline;gap:1vw;justify-content:center;padding:1.8vh 1vw}
+  .tot .t1{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .tot .t2{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.4rem);color:var(--navy)}
+  .tot .t3{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.9rem);color:#8a6d14}
+
+  .chain{display:flex;flex-direction:column;gap:.9vh}
+  .chain .r{display:flex;align-items:center;gap:1vw;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:8px;padding:1.1vh 1.2vw}
+  .chain .r .l{flex:1;font-size:clamp(.98rem,1.45vw,1.22rem);color:var(--ink);line-height:1.3}
+  .chain .r .l i{font-style:normal;color:var(--muted);font-size:.85em}
+  .chain .r .v{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.9rem);color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .chain .r.ans{border:2px solid var(--gold);background:rgba(201,162,39,.12)}
+  .chain .r.ans .v{color:#8a6d14;font-size:clamp(1.7rem,3vw,2.6rem)}
+  .pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6vw}
+  .pc{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:clamp(1.1rem,1.9vw,1.6rem)}
+  .pc.lose{background:#E9E5DA;color:#9AA0A8}
+  .pc.back{background:#C9D2DE;color:var(--navy)}
+  .pc.three{background:var(--navy);color:var(--ivory)}
+  .pc.win{background:var(--gold);color:#fff;font-size:clamp(1.6rem,2.8vw,2.4rem)}
+  .pkey{display:grid;grid-template-columns:1fr 1fr;gap:.6vh 1vw;margin-top:1.4vh;font-size:clamp(.85rem,1.2vw,1rem);color:var(--ink)}
+  .pkey span::before{content:"";display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.5em;vertical-align:-.1em}
+  .pkey .k1::before{background:#E9E5DA}.pkey .k2::before{background:#C9D2DE}.pkey .k3::before{background:var(--navy)}.pkey .k4::before{background:var(--gold)}
+
+  .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw}
+  .tl .card{border-top:5px solid var(--gold);padding:2.4vh 1.4vw;min-height:22vh}
+  .tl .yr{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.6vw,3rem);color:var(--gold);line-height:1}
+  .tl .ev{font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.4;color:var(--ink);margin-top:1vh}
+  .tl .ev b{color:var(--navy)}
+  .payoff{margin-top:2.4vh;text-align:center}
+  .payoff .bignum{font-size:clamp(3.4rem,7.5vw,6.2rem)}
+
+  .three-terms{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}
+  .three-terms .card{border-top:5px solid var(--gold);padding:2.6vh 1.5vw;min-height:34vh;display:flex;flex-direction:column;gap:1.2vh}
+  .three-terms .tt{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,2.5vw,2.1rem);color:var(--navy);line-height:1.1}
+
+  table.lad{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;overflow:hidden}
+  table.lad th,table.lad td{padding:1.7vh 1.2vw;border-bottom:1px solid rgba(107,118,132,.14);text-align:left;font-size:clamp(1.08rem,1.6vw,1.38rem);line-height:1.3;font-variant-numeric:tabular-nums}
+  table.lad thead th{background:var(--navy);color:var(--ivory);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  table.lad tbody th{font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,2.1vw,1.8rem);color:var(--navy);white-space:nowrap}
+  table.lad td.n{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,2.1vw,1.8rem);color:var(--navy)}
+  table.lad td.d{color:#8a6d14}
+  table.lad tr:last-child th,table.lad tr:last-child td{border-bottom:0}
+  table.lad tr.seed th,table.lad tr.seed td{background:#FCF4DC}
+  table.irrt td{font-family:var(--serif);font-weight:600;font-size:clamp(1.25rem,2vw,1.7rem);color:var(--navy)}
+  table.irrt td.irr{color:#8a6d14;font-weight:700}
+  table.irrt tr.vcrow th,table.irrt tr.vcrow td{background:var(--navy);color:var(--ivory)}
+  table.irrt tr.vcrow td.irr{color:var(--gold-soft)}
+
+  .lg2{display:flex;gap:2.2vw;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:.4vh}
+  .lg2 .sw{display:inline-block;width:.9em;height:.9em;margin-right:.5em;vertical-align:-.1em}
+  .lg2 .sw.bar{background:var(--navy);border-radius:2px}
+  .lg2 .sw.med{background:var(--gold);border-radius:50%}
+  .lg2 .sw.dec{background:#fff;border:2px solid var(--muted);border-radius:50%}
+  .big-list li{font-size:clamp(1.15rem,1.75vw,1.5rem) !important;padding:1.1vh 0 1.1vh 1.35em !important}
+  .callouts{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;margin-top:1.4vh}
+  .note-sm{font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:1vh}
+
+
+  /* ---- S13 additions ---- */
+  .chk{flex:none;align-self:center;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:.8vh 1.2vw;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#8a6d14;white-space:nowrap;margin-bottom:1.8vh}
+  .slide.dark .chk{color:var(--gold-soft);border-color:rgba(217,188,95,.6)}
+  .headrow h2{flex:1}
+
+  .lmap{display:grid;grid-template-columns:repeat(9,1fr);gap:.6vw}
+  .lm{background:#fff;border:1px solid rgba(107,118,132,.2);border-top:5px solid var(--gold);border-radius:10px;padding:2vh .8vw 1.6vh;display:flex;flex-direction:column;gap:1vh;min-height:30vh}
+  .lm .lt{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,2.2vw,1.95rem);color:var(--navy);line-height:1.05}
+  .lm .lj{font-size:clamp(.9rem,1.25vw,1.1rem);line-height:1.38;color:var(--ink)}
+  .lm .lw{margin-top:auto;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6d14}
+  .lm.later{border-top-color:rgba(107,118,132,.45);background:#FBF8F0}
+  .lm.later .lw{color:var(--muted)}
+  .specs{display:flex;flex-wrap:wrap;gap:.7vw;align-items:center;margin-top:2.6vh}
+  .specs .spl{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-right:.6vw}
+  .chip{background:var(--navy);color:var(--ivory);border-radius:999px;padding:.85vh 1.15vw;font-size:clamp(.88rem,1.25vw,1.1rem);font-weight:500;line-height:1.2}
+  .chip.lt{background:#fff;color:var(--navy);border:1px solid rgba(107,118,132,.3)}
+
+  table.ent{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;overflow:hidden;table-layout:fixed}
+  table.ent th,table.ent td{padding:1.75vh 1.1vw;text-align:left;vertical-align:top;border-bottom:1px solid rgba(107,118,132,.16);font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.32}
+  table.ent tr:last-child th,table.ent tr:last-child td{border-bottom:0}
+  table.ent thead th{font-family:var(--serif);font-size:clamp(1.2rem,1.9vw,1.65rem);font-weight:700;color:var(--ivory);background:var(--navy);line-height:1.1;vertical-align:bottom}
+  table.ent thead th:first-child{background:#FBF8F0;width:15%}
+  table.ent tbody th{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:2.1vh}
+  table.ent td.nope{color:var(--red);font-weight:600}
+  table.ent td.ok{color:var(--green);font-weight:600}
+  table.ent tr.fits td{background:#FCF4DC;font-family:var(--serif);font-weight:600;font-size:clamp(1.12rem,1.7vw,1.45rem);color:var(--navy)}
+  table.ent tr.fits th{background:#FCF4DC}
+  .qrow{display:flex;flex-wrap:wrap;gap:.7vw;align-items:center}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1vw}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+  .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:.9vw}
+  .tile{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2.2vh 1.2vw;display:flex;flex-direction:column;gap:.9vh}
+  .tile.top{border-top:5px solid var(--gold)}
+  .tile .tn{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,2.5vw,2.2rem);color:var(--gold);line-height:1}
+  .tile .tt{font-family:var(--serif);font-weight:700;font-size:clamp(1.25rem,2vw,1.75rem);color:var(--navy);line-height:1.12}
+  .tile .ts{font-size:clamp(.95rem,1.35vw,1.18rem);line-height:1.4;color:var(--ink)}
+  .tile.case{background:rgba(201,162,39,.10);border:1px solid rgba(201,162,39,.55)}
+  .tile.case .ck{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6d14;font-weight:700}
+  .tile.case .ts{font-size:clamp(1rem,1.45vw,1.25rem);color:var(--ink)}
+  .tile.case .ts b{color:var(--navy)}
+  .tall .tile{min-height:26vh}
+  .mid .tile{min-height:17vh;justify-content:center}
+
+  .line{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,2.8vw,2.5rem);line-height:1.25;color:var(--navy)}
+  .line .who{display:block;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:.8vh}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;align-items:stretch}
+  .two .card{padding:2.8vh 1.8vw;display:flex;flex-direction:column;gap:1.4vh}
+  .sub{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:.6vh}
+  ul.mini.red li::before{background:var(--red)}
+  ul.mini.lg li{font-size:clamp(1.12rem,1.7vw,1.45rem);padding:.9vh 0 .9vh 1.35em}
+  ul.mini.lg li::before{top:1.05em}
+
+  .own{display:flex;flex-direction:column;gap:1.3vh}
+  .own .o{display:grid;grid-template-columns:1.15fr auto 1fr;gap:1.4vw;align-items:center;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:1.9vh 1.6vw}
+  .own .o .m{font-size:clamp(1.12rem,1.7vw,1.45rem);line-height:1.3;color:var(--ink)}
+  .own .o .ar{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.4rem);color:var(--gold);line-height:1}
+  .own .o .a{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,2.2vw,1.95rem);color:var(--navy);line-height:1.15}
+  .own .o .a.bad{color:var(--red)}
+
+  .flowrow{display:flex;align-items:stretch;gap:.8vw}
+  .flowrow .fs{flex:1;background:var(--navy);color:var(--ivory);border-radius:10px;padding:2.2vh 1vw;font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,1.95vw,1.7rem);line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;min-height:11vh}
+  .flowrow .fa{font-family:var(--serif);font-size:clamp(1.6rem,2.8vw,2.4rem);color:var(--gold);display:flex;align-items:center}
+  .flowrow .fs.end{background:var(--gold);color:#fff}
+
+  .ck12{display:grid;grid-template-columns:1fr 1fr;gap:.2vh 2.6vw}
+  .ck12 .c{display:flex;gap:1vw;align-items:baseline;padding:1.05vh 0;border-bottom:1px solid rgba(247,243,233,.14)}
+  .ck12 .c .n{font-family:var(--serif);font-weight:700;font-size:clamp(1.25rem,2vw,1.75rem);color:var(--gold-soft);width:1.5em;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+  .ck12 .c .t{font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.35;color:#E6E1D4}
+  .hwline{margin-top:2.2vh;font-size:clamp(.92rem,1.3vw,1.12rem);line-height:1.5;color:#C9D2DE}
+  .hwline b{color:var(--gold-soft);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78em;margin-right:.6em}
+
+  .nt{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 1.6vw}
+  .nt .s{background:#fff;border:1px solid rgba(107,118,132,.2);border-left:5px solid var(--gold);border-radius:10px;padding:1.9vh 1.4vw;font-size:clamp(1.12rem,1.7vw,1.45rem);line-height:1.3;color:var(--navy);font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:1vw}
+  .nt .s[data-goto]{cursor:pointer}
+  .nt .s[data-goto]:hover{background:#FCF4DC}
+  .nt .s .go{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6d14;white-space:nowrap}
+  .where{margin-top:2.4vh;font-size:.86rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .where b{color:#8a6d14}
+  .jump{position:fixed;left:14px;bottom:10px;font-size:.7rem;letter-spacing:.1em;color:#8D99A9;z-index:60;display:none}
+  .jump.on{display:block}
+
+  /* ---- S13 sizing pass after render check: fill the slide, readable from the back ---- */
+  .chk{font-size:.84rem;padding:1vh 1.4vw}
+  .lmap{gap:.7vw}
+  .lm{min-height:42vh;padding:2.6vh .9vw 2vh;gap:1.4vh}
+  .lm .lt{font-size:clamp(1.5rem,2.45vw,2.3rem)}
+  .lm .lj{font-size:clamp(1.02rem,1.42vw,1.3rem)}
+  .lm .lw{font-size:.74rem}
+  .specs{margin-top:3vh;gap:.9vw 0.7vw}
+  .specs .spl{font-size:.84rem}
+  .chip{font-size:clamp(1.02rem,1.45vw,1.32rem);padding:1.1vh 1.3vw}
+  table.ent th,table.ent td{padding:2.7vh 1.3vw;font-size:clamp(1.15rem,1.75vw,1.58rem)}
+  table.ent thead th{font-size:clamp(1.4rem,2.2vw,2rem);padding:2.2vh 1.3vw}
+  table.ent tbody th{font-size:.8rem;padding-top:3.2vh}
+  table.ent tr.fits td{font-size:clamp(1.25rem,1.95vw,1.75rem)}
+  table.ent.ip th,table.ent.ip td{padding:2.9vh 1.3vw}
+  table.ent.ip tbody th{font-family:var(--serif);font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:0;text-transform:none;color:var(--navy);padding-top:2.6vh}
+  table.ent.ip thead th:first-child{width:19%}
+  .grid3{gap:1.3vw}.grid4{gap:1.2vw}.grid5{gap:1.1vw}.grid6{gap:1vw}
+  .tile{padding:3vh 1.5vw;gap:1.3vh}
+  .tile .tn{font-size:clamp(1.9rem,3.1vw,2.8rem)}
+  .tile .tt{font-size:clamp(1.5rem,2.45vw,2.25rem)}
+  .tile .ts{font-size:clamp(1.1rem,1.6vw,1.45rem)}
+  .tall .tile{min-height:40vh}
+  .mid .tile{min-height:22vh}
+  .grid6 .tile .tt,.grid5 .tile .tt{font-size:clamp(1.35rem,2.1vw,1.9rem)}
+  .grid5 .tile .ts{font-size:clamp(1rem,1.4vw,1.25rem)}
+  .tile.case{padding:2.4vh 1.5vw}
+  .tile.case .ck{font-size:.8rem}
+  .tile.case .ts{font-size:clamp(1.2rem,1.8vw,1.6rem);line-height:1.38}
+  .line{font-size:clamp(1.9rem,3.5vw,3.2rem)}
+  .two{gap:1.8vw}
+  .two .card{padding:3.6vh 2.2vw;gap:1.6vh}
+  .two .card .boxtitle{font-size:clamp(1.7rem,2.8vw,2.5rem)}
+  .two .card .kicker{font-size:.86rem;margin-bottom:1vh}
+  .sub{font-size:.84rem}
+  ul.mini.lg li{font-size:clamp(1.3rem,2vw,1.8rem);padding:1.15vh 0 1.15vh 1.35em}
+  .own{gap:1.7vh}
+  .own .o{padding:3vh 2vw}
+  .own .o .m{font-size:clamp(1.35rem,2.1vw,1.85rem)}
+  .own .o .a{font-size:clamp(1.7rem,2.8vw,2.5rem)}
+  .flowrow{gap:1vw}
+  .flowrow .fs{min-height:16vh;font-size:clamp(1.45rem,2.4vw,2.15rem);padding:2.4vh 1vw}
+  .ask{padding:2vh 1.6vw}
+  .ask .al{font-size:.82rem;margin-bottom:.9vh}
+  .ask p{font-size:clamp(1.2rem,1.85vw,1.65rem)}
+  .ck12{gap:.4vh 3vw}
+  .ck12 .c{padding:1.55vh 0}
+  .ck12 .c .n{font-size:clamp(1.5rem,2.4vw,2.15rem)}
+  .ck12 .c .t{font-size:clamp(1.12rem,1.65vw,1.48rem)}
+  .hwline{margin-top:3vh;font-size:clamp(1rem,1.4vw,1.25rem)}
+  .nt{gap:1.7vh 1.8vw}
+  .nt .s{padding:2.7vh 1.6vw;font-size:clamp(1.3rem,2vw,1.8rem);min-height:11.5vh}
+  .nt .s .go{font-size:.74rem}
+  .where{margin-top:3.4vh;font-size:1rem}
+  .grid3 .card{padding:3vh 1.6vw}
+  .grid3 .card .kicker{font-size:.86rem;margin-bottom:1vh}
+  .tall .tile{min-height:30vh}
+  .tile .ts.muted{color:var(--muted)}
+  .two.roomy .card{min-height:40vh;justify-content:center}
+  table.ent th,table.ent td{padding:2vh 1.3vw}
+  table.ent thead th{padding:1.8vh 1.3vw}
+  table.ent tbody th{padding-top:2.5vh}
+  table.ent.ip th,table.ent.ip td{padding:2.5vh 1.3vw}
+  table.ent.ip tbody th{padding-top:2.2vh}
+  .ck12 .c{padding:1.25vh 0}
+  .hwline{margin-top:2.2vh}
+  table.ent:not(.ip) th,table.ent:not(.ip) td{padding:1.55vh 1.2vw;font-size:clamp(1rem,1.6vw,1.52rem);line-height:1.28}
+  table.ent:not(.ip) thead th{font-size:clamp(1.25rem,2.05vw,1.95rem);padding:1.5vh 1.2vw}
+  table.ent:not(.ip) tbody th{font-size:.76rem;padding-top:2vh}
+  table.ent:not(.ip) tr.fits td{font-size:clamp(1.1rem,1.8vw,1.7rem)}
+  .ask .qrow .chip.lt{font-size:clamp(.9rem,1.28vw,1.22rem);padding:.8vh 1.1vw}
+  .ck12 .c{padding:1.05vh 0}
+  .ck12 .c .t{font-size:clamp(1rem,1.55vw,1.45rem)}
+  .hwline{margin-top:1.8vh;font-size:clamp(.92rem,1.3vw,1.2rem)}
+
+  /* ---- S13 v1.1: story image, legal map as rows, slide 9 ---- */
+  .story{display:grid;grid-template-columns:.78fr 1.22fr;gap:3.2vw;align-items:center}
+  .story figure{margin:0}
+  .story img{display:block;width:100%;max-height:66vh;object-fit:contain;object-position:center;border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.4)}
+  .story figcaption{margin-top:1.2vh;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8D99A9}
+  .lrows{display:flex;flex-direction:column;gap:.75vh}
+  .lhead,.lr{display:grid;grid-template-columns:15% 1fr 33% 10%;align-items:center;column-gap:1.4vw}
+  .lhead{padding:0 1.5vw .2vh calc(1.5vw + 5px);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .lr{background:#fff;border:1px solid rgba(107,118,132,.2);border-left:5px solid var(--gold);border-radius:10px;padding:1vh 1.5vw}
+  .lr .st{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,2.25vw,2.05rem);color:var(--navy);line-height:1.1}
+  .lr .jb{font-size:clamp(1.05rem,1.6vw,1.45rem);line-height:1.25;color:var(--ink)}
+  .lr .sp{display:flex;flex-wrap:wrap;gap:.5vw}
+  .lr .sp .chip{font-size:clamp(.85rem,1.2vw,1.12rem);padding:.6vh 1vw}
+  .lr .wh{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#8a6d14;text-align:right;white-space:nowrap}
+  .lr.later{border-left-color:rgba(107,118,132,.45);background:#FBF8F0}
+  .lr.later .wh{color:var(--muted)}
+  .lrows + .specs{margin-top:1.6vh}
+  .lrows + .specs .chip{font-size:clamp(.85rem,1.2vw,1.12rem);padding:.6vh 1vw}
+  .s9.mid .tile{min-height:19vh}
+  .lr{padding:1.45vh 1.5vw}
+  .lrows{gap:.85vh}
+  .lr{padding:1.12vh 1.5vw}
+  .lrows{gap:.75vh}
+  /* v1.2: legal map without the when-column */
+  .lhead,.lr{grid-template-columns:16% 1fr 38%}
+
+  /* ---- S15 additions ---- */
+  .flowrow .fs .fn{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;color:var(--gold-soft);font-weight:700;margin-bottom:.8vh}
+  .flowrow .fs.end .fn{color:#fff}
+  .flowrow .fs{min-height:24vh}
+  .tri{width:46%;aspect-ratio:1.7;margin:0 auto 1.4vh}
+  .tri.up{clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(to bottom,var(--gold) 0 38%,var(--navy) 38% 100%)}
+  .tri.down{clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(to bottom,var(--navy) 0 62%,var(--gold) 62% 100%)}
+  .matrix{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:1.2vw 1.2vw}
+  .matrix .ax{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.3rem);color:var(--navy);display:flex;align-items:center;justify-content:center;padding:0 1vw}
+  .matrix .ax.side{justify-content:flex-end;min-width:5em}
+  .matrix .cell{background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:2.6vh 1.8vw;min-height:25vh;display:flex;align-items:center}
+  .matrix .cell.best{border:2px solid var(--gold);background:rgba(201,162,39,.10)}
+  .matrix .cell.worst{border:2px solid rgba(179,64,47,.55);background:rgba(179,64,47,.05)}
+  .matrix .cv{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,2.7vw,2.4rem);line-height:1.18;color:var(--navy)}
+  .who4{display:grid;grid-template-columns:1fr 1fr 1.45fr 1fr;gap:1.1vw;align-items:stretch}
+  .who4 .card{padding:2.6vh 1.4vw}
+  .who4 .card .kicker{font-size:.9rem;margin-bottom:1.2vh}
+  .who4 ul.mini li{font-size:clamp(1.15rem,1.8vw,1.65rem);padding:1.2vh 0 1.2vh 1.35em;line-height:1.3}
+  .who4 ul.mini li::before{top:1.05em}
+  .who4 .card{min-height:52vh}
+  .bands .tile{min-height:34vh}
+  .bands .tile .tn{font-size:clamp(2.1rem,3.6vw,3.2rem)}
+  .bands .tile .ts{font-size:clamp(1.25rem,1.9vw,1.7rem)}
+  .fly{position:relative;height:62vh;width:100%}
+  .fly .ring{position:absolute;left:16%;right:16%;top:9%;bottom:9%;border:3px dashed rgba(201,162,39,.65);border-radius:50%}
+  .fly .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+  .fly .hub .hg{font-size:clamp(2.4rem,5vw,4.2rem);color:var(--gold);line-height:1}
+  .fly .hub .ht{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.5rem);color:var(--navy)}
+  .fly .nd{position:absolute;transform:translate(-50%,-50%);width:27%;background:#fff;border:1px solid rgba(107,118,132,.25);border-radius:10px;padding:1.7vh 1.1vw;display:flex;gap:.9vw;align-items:center;box-shadow:0 1px 3px rgba(17,29,46,.08)}
+  .fly .nd .n{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,2.7vw,2.4rem);color:var(--gold);line-height:1;flex:none}
+  .fly .nd .t{font-family:var(--serif);font-weight:600;font-size:clamp(1.1rem,1.7vw,1.55rem);color:var(--navy);line-height:1.15}
+  .pyr{display:flex;flex-direction:column;gap:1vh}
+  .prow{display:grid;grid-template-columns:1.1fr 1fr;gap:2.2vw;align-items:center}
+  .pw{display:flex;justify-content:center}
+  .pbar{background:var(--navy);color:var(--ivory);font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,1.9vw,1.7rem);padding:2vh .6vw;text-align:center;border-radius:8px;line-height:1.1;white-space:nowrap}
+  .pbar.base{background:var(--gold);color:#fff}
+  .pdesc{font-size:clamp(1.05rem,1.6vw,1.45rem);line-height:1.35;color:var(--ink)}
+  .ex{margin-top:1.2vh;padding-top:1.4vh;border-top:1px solid rgba(107,118,132,.22);font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,1.9vw,1.7rem);line-height:1.22;color:var(--navy)}
+  .ex .exk{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.6vh}
+  .sx{padding:1.3vh 0;border-bottom:1px solid rgba(107,118,132,.18);font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.2;color:var(--navy)}
+  .sx:last-child{border-bottom:0}
+  .sx b{display:block;font-family:var(--sans);font-size:.74rem;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:.4vh}
+  .sx i{display:block;font-family:var(--sans);font-style:normal;font-weight:400;font-size:clamp(1rem,1.45vw,1.25rem);color:var(--muted);margin-top:.5vh;line-height:1.35}
+  .syl{display:grid;grid-template-columns:auto auto 1.15fr 1.25fr;column-gap:2vw;background:#fff;border:1px solid rgba(107,118,132,.2);border-radius:10px;padding:.6vh 2vw}
+  .syl > div{padding:2.1vh 0;border-bottom:1px solid rgba(107,118,132,.2);display:flex;align-items:center}
+  .syl > div.last{border-bottom:0}
+  .syl .g{font-size:.84rem;letter-spacing:.18em;text-transform:uppercase;color:#8a6d14;font-weight:700;padding-right:1vw}
+  .syl .n{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,2.2vw,2rem);color:var(--gold)}
+  .syl .t{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,2.15vw,1.95rem);color:var(--navy);line-height:1.12}
+  .syl .d{font-size:clamp(1.05rem,1.5vw,1.35rem);color:var(--ink);line-height:1.3}
+  .grid4 .card .kicker{font-size:.84rem;margin-bottom:.6vh}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<!-- 1 · TITLE -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Fitler MBA · Session 15</div>
+  <div class="body">
+    <h1 style="font-size:clamp(2.6rem,6.4vw,5.2rem);max-width:1200px;">Building Your Organization</h1>
+    <p style="font-family:var(--serif);font-size:clamp(1.4rem,2.9vw,2.4rem);color:var(--gold-soft);margin-top:1.2vh;font-weight:500;">From doing the work yourself to building a team that does it</p>
+    <hr class="rule">
+    <p class="read" style="font-size:clamp(1rem,1.6vw,1.3rem);max-width:1000px;color:#C9D2DE;">Stages. People. Hiring. Team. Culture.</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Building Your Organization</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Title</h4><p><b>Clock:</b> 6:00 open · 6:06 three stages · 6:18 Danny Meyer · 6:28 hiring · 6:50 five dysfunctions · 7:05 culture · 7:22 wrap. Overflow after 7:30.</p><p><b>Checkpoint:</b> if you aren't starting the five dysfunctions (slide 15) by 6:55, tell two culture stories instead of three.</p><p>The S16 to S20 syllabus update is the first bonus slide (23), after the blank.</p><p>Bonus slides: back six (23), CEO's priority challenge (24), staff development (25), attracting great people (26), becoming a leader (27).</p></div>
+</section>
+<!-- 2 · COLD QUESTION -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Before we start</div>
+  <div class="body">
+    <h1 style="font-size:clamp(2.4rem,5.6vw,4.8rem);max-width:1250px;">The best team you were ever on.</h1>
+    <hr class="rule" style="margin-top:3vh;">
+    <p class="big step" data-step style="font-size:clamp(1.7rem,3.3vw,2.9rem);">One word for <span class="g">why</span>.</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Before we start</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Cold question</h4><p>Give them ten seconds to think. <b>Click</b>, then go around the room fast: one word each.</p><p>You'll hear trust, standards, the leader, the people, the mission. Every one of those is a slide tonight. Say so.</p><p>Two minutes. No discussion yet.</p></div>
+</section>
+<!-- 3 · GOALS -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Goals for tonight</div>
+  <div class="body">
+    <p class="big" style="font-size:clamp(1.9rem,3.8vw,3.3rem);max-width:1250px;">Think of growing the company as creating a <span class="g">product</span> unto itself.</p>
+    <hr class="rule" style="margin-top:3.2vh;">
+    <ul class="mini lg" style="max-width:1100px;">
+      <li style="color:#E6E1D4">Know which stage you're in and what changes at the next one</li>
+      <li style="color:#E6E1D4">Hire A-players, and be honest about who you have now</li>
+      <li style="color:#E6E1D4">See where your team is stuck and what the leader does about it</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Goals for tonight</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Goals for tonight</h4><p>The company is a product. You design it, build it and fix it, the same as the thing you sell.</p><p><b>Say the scope out loud:</b> "Tonight is who and what shape. Next session is how you manage them day to day."</p><p><b>For the two thirds who don't own the business:</b> you're on a team today, and you'll be hiring or being hired. All of this applies from either chair.</p></div>
+</section>
+<!-- 4 · THREE STAGES -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">The three stages</div>
+  <h2>3 Stages of Building a Company</h2>
+  <div class="body">
+    <div class="flowrow">
+      <div class="fs"><span><span class="fn">1</span>Building the Product</span></div><div class="fa">→</div>
+      <div class="fs"><span><span class="fn">2</span>Building the Userbase</span></div><div class="fa">→</div>
+      <div class="fs end"><span><span class="fn">3</span>Building the Company</span></div>
+    </div>
+    <div class="ask step" data-step style="margin-top:3vh"><div class="al">Tonight</div><p>Stage 3. The company is the product now.</p></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The three stages</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>3 stages of building a company</h4><p><b>6:06.</b> Most of the program so far was stages 1 and 2: the product, the customer, the price, the market.</p><p><b>Click.</b> Stage 3 is a different job. The skills that got you through 1 and 2 aren't the ones that get you through 3.</p><p><b>Story slot:</b> a founder who was great at stage 1 and struggled at stage 3.</p></div>
+</section>
+<!-- 5 · DYNAMICS BY SIZE -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">The three stages</div>
+  <h2>Dynamics by Size</h2>
+  <div class="body">
+    <div class="grid4 mid bands">
+      <div class="tile top"><div class="tn">1 – 20</div><div class="ts">One team. Everyone knows everything.</div></div>
+      <div class="tile top"><div class="tn">20 – 100</div><div class="ts">First managers. You're not in every room.</div></div>
+      <div class="tile top"><div class="tn">100 – 500</div><div class="ts">Managers of managers. Process shows up.</div></div>
+      <div class="tile top"><div class="tn">500 – 1,500</div><div class="ts">Divisions. You don't know every name.</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Dynamics by size</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Dynamics by size</h4><p><b>Show of hands:</b> "Which band is your company in today? Biggest one you've worked in?"</p><p>Spend the time on 1 to 20 and 20 to 100. That's where this room lives. Two sentences on the other two.</p><p>The one-line descriptions on the tiles are placeholders for your own. Change or ignore them.</p><p><b>Story slot:</b> what broke at 20. What broke at 100.</p><p>The break at 20 is the first layer of management. That's the next slide.</p></div>
+</section>
+<!-- 6 · MANAGER STATUS DILEMMA -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">The first layer of management</div>
+  <h2>The Manager Status Dilemma</h2>
+  <div class="body">
+    <div class="two">
+      <div class="card" style="align-items:center;text-align:center"><div class="tri up"></div><div class="boxtitle">Managers at the top</div><div class="sub">Driving the show</div></div>
+      <div class="card" style="align-items:center;text-align:center"><div class="tri down"></div><div class="boxtitle">Managers at the bottom</div><div class="sub">Supporting the team</div></div>
+    </div>
+    <div class="ask step" data-step style="margin-top:1.8vh"><div class="al">The question</div><p>Do producers need to switch to management to earn more?</p></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The manager status dilemma</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The manager status dilemma</h4><p>Gold is where the managers sit. Top of the pyramid, or underneath it holding the team up?</p><p><b>Ask the room:</b> "Should your best producer become the manager?" Take two or three answers.</p><p><b>Click.</b> If the only way to earn more is to manage, you lose your best producer and gain a manager who didn't want the job.</p><p>The fix is parallel paths: one for the function, one for management. That's on the staff development bonus slide.</p><p><b>Story slot:</b> a great producer who was promoted into management.</p></div>
+</section>
+<!-- 7 · DANNY MEYER MATRIX -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Who you have now</div>
+  <h2>The Danny Meyer Employee Evaluation Matrix</h2>
+  <div class="body">
+    <div class="matrix">
+      <div style="grid-column:1;grid-row:1"></div>
+      <div class="ax" style="grid-column:3;grid-row:1">Can</div>
+      <div class="ax" style="grid-column:2;grid-row:1">Can't</div>
+      <div class="ax side" style="grid-column:1;grid-row:2">Will</div>
+      <div class="cell best" style="grid-column:3;grid-row:2"><div class="cv step" data-step>Retain at all costs. Grow them.</div></div>
+      <div class="cell" style="grid-column:2;grid-row:2"><div class="cv step" data-step>Work with them for a while. Be objective.</div></div>
+      <div class="ax side" style="grid-column:1;grid-row:3">Won't</div>
+      <div class="cell" style="grid-column:3;grid-row:3"><div class="cv step" data-step>Will break your heart. Won't is damn hard to change.</div></div>
+      <div class="cell worst" style="grid-column:2;grid-row:3"><div class="cv step" data-step>Release ASAP.</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Danny Meyer matrix</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The Danny Meyer matrix</h4><p><b>6:18.</b> Danny Meyer: Union Square Hospitality, Shake Shack. Two questions about every person: can they do the job, and will they.</p><p><b>Quiz before each click:</b> "What do you do with this box?"</p><p>Top right is the target: Can and Will.</p><p><b>Click order:</b> Can and Will (top right), then Will but Can't (top left), then Can but Won't (bottom right), then Can't and Won't (bottom left).</p><p><b>Then:</b> "Put your own team on this grid, in your head. Who has a Can but Won't right now?" Hands.</p><p>Can but Won't is the one people keep too long, because the talent is real.</p></div>
+</section>
+<!-- 8 · EARLY EMPLOYEES -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Who you have now</div>
+  <div class="body">
+    <h1 style="font-size:clamp(2.2rem,5vw,4.3rem);max-width:1250px;">Shedding early employees sucks.</h1>
+    <p class="big step" data-step style="font-size:clamp(1.9rem,3.8vw,3.3rem);margin-top:1.6vh;">But it will <span class="g">happen</span>.</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Early employees</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Shedding early employees</h4><p>The person who got you through stage 1 can be Will but Can't at stage 3. The job outgrew them.</p><p>They were loyal when it was hard. That's why this one hurts.</p><p><b>Story slot:</b> your own.</p><p>How to have that conversation is S16.</p></div>
+</section>
+<!-- 9 · COST OF A BAD HIRE -->
+<section class="slide" data-slide>
+  <div class="eyebrow">Hiring A-players</div>
+  <h2>The Cost of a Bad Hire</h2>
+  <div class="body">
+    <div class="eqrow" style="max-width:900px;margin:0 auto;width:100%">
+      <div class="eqstat answer"><div class="v" style="font-size:clamp(3.6rem,9vw,7.5rem)">15x</div><div class="k">base salary</div><div class="n" style="font-size:clamp(.95rem,1.4vw,1.2rem)">Hard costs plus lost productivity</div></div>
+    </div>
+    <div class="sourcestrip" style="margin-top:3vh"><div class="sslabel">Source</div><div class="ssbody">Geoff Smart and Randy Street, <i>Who: The A Method for Hiring</i> (2008). ghSMART's estimate for the average hiring mistake, from its own client studies.</div></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The cost of a bad hire</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The cost of a bad hire</h4><p><b>6:28.</b> <b>Predict first:</b> "You hire the wrong person at $80,000. What does that mistake cost you?" Take guesses, then show the slide.</p><p>The book's number is 15 times base salary, not 20. At $80,000 that's $1.2 million.</p><p>It's a consulting firm's estimate from its own clients, so treat it as a rough size, not a measurement.</p><p>The point: a hiring process that feels slow and expensive is cheap next to this.</p></div>
+</section>
+<!-- 10 · WHAT IS AN A-PLAYER -->
+<section class="slide" data-slide>
+  <div class="eyebrow">Hiring A-players</div>
+  <h2>What Is an A-Player?</h2>
+  <div class="body">
+    <p class="big" style="font-size:clamp(1.8rem,3.6vw,3.1rem);max-width:1200px;">A <span class="g">90%</span> chance of delivering what only the top <span class="g">10%</span> could.</p>
+    <hr class="rule" style="margin-top:3vh;">
+    <p class="big step" data-step style="font-size:clamp(1.4rem,2.6vw,2.2rem);max-width:1200px;">Can do the job you need done. Fits your culture.</p>
+    <div class="sourcestrip" style="margin-top:3vh"><div class="sslabel">Source</div><div class="ssbody">Smart and Street, <i>Who</i> (2008), paraphrased.</div></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · What is an A-player</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>What is an A-player?</h4><p><b>Ask first:</b> "What's an A-player?" You'll get smart, hard-working, experienced.</p><p>The book's definition is about outcomes, not traits: at least a 90 percent chance of achieving a set of outcomes that only the top 10 percent of candidates could achieve.</p><p><b>Click.</b> An A-player for this job at this company. A star somewhere else can be a C here.</p><p>That's why the outcomes get written down first. Next slide.</p></div>
+</section>
+<!-- 11 · GHSMART PROCESS -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Hiring A-players</div>
+  <h2>The ghSmart Hiring Process</h2>
+  <div class="body">
+    <div class="who4">
+      <div class="card"><div class="kicker">1 · Scorecard</div><ul class="mini"><li>Write the job description to attract A-players and discourage others</li><li>Create the interview scoring rubric</li></ul></div>
+      <div class="card"><div class="kicker">2 · Source</div><ul class="mini"><li>Be recruiting. Don't wait for applications</li><li>Ask your A-players who they know</li></ul></div>
+      <div class="card"><div class="kicker">3 · Select</div><ul class="mini"><li>Specialized interview segments</li><li>Drive the interview. Don't let them ramble</li><li>Culture interview: will you be a fit and happy here?</li><li>Same-day debrief</li><li>Hiring manager or CEO makes the reference calls</li></ul></div>
+      <div class="card"><div class="kicker">4 · Sell</div><ul class="mini"><li>Explain the process and timeline clearly</li><li>Treat the candidate with respect</li><li>Show them how you work</li></ul></div>
+    </div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The ghSmart hiring process</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The ghSmart hiring process</h4><p>Four steps from the book: Scorecard, Source, Select, Sell. Your points sit under each.</p><p><b>Scorecard:</b> the mission of the role, the outcomes, the competencies. The job post and the scoring rubric both come from it. A good post scares off the wrong people.</p><p><b>Source:</b> always be recruiting. Your best source is the people your A-players already know.</p><p><b>Select:</b> the book uses four interviews: a short screen, the career walk-through, focused interviews on specific outcomes and culture, and references. Score against the rubric. Debrief the same day while it's fresh.</p><p><b>Drive the interview:</b> you have to interrupt, politely. Otherwise you get the rehearsed version.</p><p><b>References:</b> the hiring manager or CEO makes the calls. Never HR, never a recruiter.</p><p><b>Sell:</b> A-players have options. How you run the process tells them how you run the company.</p><p>The boss question is the next slide.</p></div>
+</section>
+<!-- 12 · BS KILLER QUESTION -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">The BS killer question</div>
+  <div class="body">
+    <p class="quote" style="font-size:clamp(1.8rem,3.6vw,3.1rem);max-width:1250px;">"Who was your boss at XYZ?"</p>
+    <p class="quote step" data-step style="font-size:clamp(1.8rem,3.6vw,3.1rem);max-width:1250px;margin-top:2vh;">"Spell the last name."</p>
+    <p class="quote step" data-step style="font-size:clamp(1.8rem,3.6vw,3.1rem);max-width:1250px;margin-top:2vh;color:var(--gold-soft)">"What are they going to say when I ask about your performance?"</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The BS killer question</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The BS killer question</h4><p>Play it. Ask someone in the front row the three questions, one click each.</p><p>"When I ask," not "if I ask." Spelling the name tells them you'll make the call.</p><p>People get honest fast. You hear the real story before the reference does.</p><p>Ask it for every job in the career walk-through, not only the last one.</p><p><b>Story slot:</b> a time this question changed the hire.</p></div>
+</section>
+<!-- 13 · YOUR TURN -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Your turn · 4 minutes</div>
+  <div class="body">
+    <h1 style="font-size:clamp(2.2rem,5vw,4.3rem);max-width:1250px;">Write three outcomes.</h1>
+    <hr class="rule" style="margin-top:3vh;">
+    <p class="big" style="font-size:clamp(1.5rem,2.9vw,2.5rem);">For your next hire. Or for your <span class="g">own role</span>.</p>
+    <div class="ask step" data-step style="margin-top:3vh;max-width:1000px"><div class="al">An outcome</div><p>Has a number and a date.</p></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Your turn</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Your turn: three outcomes</h4><p>Four minutes, on paper or a phone. This is the heart of the scorecard.</p><p>Owners: the next role you'd hire. Everyone else: your own role, as your boss should have written it.</p><p><b>Click</b> after a minute, when the first drafts are tasks and not results.</p><p>Example to say out loud: "Sign ten new clients by June 30" is an outcome. "Responsible for business development" is not.</p><p>Ask two people to read one out. Fix one live.</p><p><b>Take-home:</b> have Claude turn the three outcomes into a full scorecard and interview questions. Prompt goes on the session page.</p></div>
+</section>
+<!-- 14 · FLYWHEEL -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Hiring A-players</div>
+  <h2>The A-Player Flywheel</h2>
+  <div class="body">
+    <div class="fly">
+      <div class="ring"></div>
+      <div class="hub"><div class="hg">↻</div><div class="ht">A-Team</div></div>
+      <div class="nd" style="left:50%;top:9%"><span class="n">1</span><span class="t">Hire A-players</span></div>
+      <div class="nd" style="left:84%;top:30%"><span class="n">2</span><span class="t">Let them shine</span></div>
+      <div class="nd" style="left:84%;top:70%"><span class="n">3</span><span class="t">They tell their friends to come work here</span></div>
+      <div class="nd" style="left:50%;top:91%"><span class="n">4</span><span class="t">High-quality applicants come to you</span></div>
+      <div class="nd" style="left:16%;top:70%"><span class="n">5</span><span class="t">A-work wins customers, revenue, valuation</span></div>
+      <div class="nd" style="left:16%;top:30%"><span class="n">6</span><span class="t">A-players stay longer and push each other</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The A-player flywheel</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The A-player flywheel</h4><p>Why the hiring work pays back. Walk it clockwise from the top.</p><p>A-players know other A-players, and they want to work with them.</p><p>It runs backward too. One tolerated C-player tells every A-player what the real standard is.</p><p>That's the bridge to the next section: once you have the right people, are they a team?</p></div>
+</section>
+<!-- 15 · FIVE DYSFUNCTIONS -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Are they a team?</div>
+  <h2>The Five Dysfunctions of a Team</h2>
+  <div class="body">
+    <div class="pyr">
+      <div class="prow"><div class="pw"><div class="pbar" style="width:48%">Inattention to results</div></div><div class="pdesc">Personal goals and status come ahead of the team's result</div></div>
+      <div class="prow"><div class="pw"><div class="pbar" style="width:61%">Avoidance of accountability</div></div><div class="pdesc">No one holds a peer to the standard</div></div>
+      <div class="prow"><div class="pw"><div class="pbar" style="width:74%">Lack of commitment</div></div><div class="pdesc">People who weren't heard don't buy in</div></div>
+      <div class="prow"><div class="pw"><div class="pbar" style="width:87%">Fear of conflict</div></div><div class="pdesc">Debate stays polite. Real disagreements go unsaid</div></div>
+      <div class="prow"><div class="pw"><div class="pbar base" style="width:100%">Absence of trust</div></div><div class="pdesc">People hide mistakes and weaknesses from each other</div></div>
+    </div>
+    <p class="fine" style="margin-top:2vh">Patrick Lencioni, <i>The Five Dysfunctions of a Team</i> (2002) · Each layer rests on the one below · Fix from the bottom up</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The five dysfunctions</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The five dysfunctions of a team</h4><p><b>6:50.</b> If you're past 6:55 here, tell two culture stories instead of three.</p><p>Framework only. No fable.</p><p><b>Start at the bottom.</b> Trust here means people can say "I was wrong" or "I need help" without paying for it.</p><p>No trust, so no real argument. No argument, so no buy-in. No buy-in, so nobody holds a peer to the standard. Then everyone looks after their own number.</p><p>It's a practitioner's model, not research. Use it as a lens.</p><p>Tie back to the cold question: the one-word answers were mostly the bottom two layers.</p></div>
+</section>
+<!-- 16 · SCORE YOUR TEAM -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Your turn · 3 minutes</div>
+  <div class="body">
+    <h1 style="font-size:clamp(2.2rem,5vw,4.3rem);max-width:1250px;">Score your team.</h1>
+    <hr class="rule" style="margin-top:3vh;">
+    <p class="big" style="font-size:clamp(1.5rem,2.9vw,2.5rem);">1 to 5 on each layer.</p>
+    <p class="big step" data-step style="font-size:clamp(1.5rem,2.9vw,2.5rem);margin-top:1.2vh;">Which layer is <span class="g">weakest</span>?</p>
+    <p class="big step" data-step style="font-size:clamp(1.5rem,2.9vw,2.5rem);margin-top:1.2vh;">What would you do about it <span class="g">first</span>?</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Score your team</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Score your team</h4><p>Any team they're on today. 1 is broken, 5 is strong. Two minutes of quiet.</p><p><b>Click.</b> Show of hands, layer by layer from the bottom: "Whose weakest is trust? Conflict? Commitment? Accountability? Results?"</p><p><b>Click.</b> Take two or three answers. Push on "first".</p><p><b>Plant for S16:</b> "Write down your weakest layer and bring it next session. Trust and conflict get fixed one conversation at a time, and that's what we practice."</p></div>
+</section>
+<!-- 17 · POWER OF STORIES -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Culture</div>
+  <div class="body">
+    <h1 style="font-size:clamp(2.2rem,5vw,4.3rem);max-width:1250px;">The Power of Stories</h1>
+    <hr class="rule" style="margin-top:3vh;">
+    <p class="big step" data-step style="font-size:clamp(1.6rem,3.1vw,2.7rem);">What you <span class="g">do</span>.</p>
+    <p class="big step" data-step style="font-size:clamp(1.6rem,3.1vw,2.7rem);margin-top:1.2vh;">What you <span class="g">reward</span>.</p>
+    <p class="big step" data-step style="font-size:clamp(1.6rem,3.1vw,2.7rem);margin-top:1.2vh;">What you <span class="g">put up with</span>.</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · The power of stories</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The power of stories</h4><p><b>7:05.</b> Nobody learns a culture from the values on the wall. They learn it from the stories people tell each other about what happened.</p><p><b>Three clicks.</b> The stories are about three things: what the leader did, who got rewarded, and what was put up with.</p><p>Callback: the Can but Won't you keep is a story your team is already telling.</p><p><b>Story slot:</b> one story everyone told at a company you worked at, and what it taught people.</p></div>
+</section>
+<!-- 18 · LEADERS CREATE CULTURE -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Culture</div>
+  <h2>How Impactful Leaders Create Culture</h2>
+  <div class="body">
+    <div class="grid3 mid">
+      <div class="tile top"><div class="tt">Jobs · Bezos · Jack Welch</div></div>
+      <div class="tile top"><div class="tt">Steely Dan</div></div>
+      <div class="tile top"><div class="tt">PayPal Mafia</div></div>
+    </div>
+    <div class="ask step" data-step style="margin-top:1.8vh"><div class="al">The question</div><p>People are drawn to companies that let them produce their best work. But is it done respectfully?</p></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · How leaders create culture</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>How impactful leaders create culture</h4><p><b>Story slots.</b> Your stories, in your order. If you're short on time, pick two tiles.</p><p>Don't assume the room knows the names. One line on who each is before the story.</p><p><b>Click, then ask:</b> "Would you have worked for Jobs?" Hands, then one yes and one no.</p><p>Welch is the hard case for the question: the results were real and so was the cost.</p><p>The standard and the respect aren't a trade. S16 is how you hold both in one conversation.</p></div>
+</section>
+<!-- 19 · VISION VALUES GOALS -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Culture</div>
+  <h2>Key Communications Foundation for the CEO &amp; Management</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="tile top"><div class="tt">Vision</div><div class="ts muted">Where we're going</div><div class="ex step" data-step><div class="exk">Amazon</div>Earth's most customer-centric company</div></div>
+      <div class="tile top"><div class="tt">Values</div><div class="ts muted">How we act getting there</div><div class="ex step" data-step><div class="exk">Amazon</div>The Leadership Principles: Customer Obsession, Ownership, Bias for Action, Deliver Results</div></div>
+      <div class="tile top"><div class="tt">Goals</div><div class="ts muted">What we hit this year</div><div class="ex step" data-step><div class="exk">Amazon</div>Lower prices. More selection. Faster delivery.</div></div>
+    </div>
+    <div class="sourcestrip" style="margin-top:2vh"><div class="sslabel">Source</div><div class="ssbody">Amazon, "Leadership Principles," aboutamazon.com. The three goals are the customer wants Bezos named in his shareholder letters.</div></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Vision, values, goals</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Vision, values, goals</h4><p>Three things the CEO and every manager say over and over. If people can't repeat them, you haven't said them enough.</p><p><b>Ask before each click:</b> "What's Amazon's?"</p><p><b>Vision:</b> one line, and it hasn't changed since the company started.</p><p><b>Values:</b> the Leadership Principles. There are 16. They're used in every interview and every review, which is why people can recite them. Ties back to hiring: the values are on the scorecard.</p><p><b>Goals:</b> things the customer feels and the team can measure.</p><p><b>For a 12-person firm:</b> same three, on one page. Ask one person to say theirs.</p></div>
+</section>
+<!-- 20 · BECOMING A LEADER -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Becoming a leader</div>
+  <div class="body">
+    <p class="big" style="font-size:clamp(1.9rem,3.8vw,3.3rem);max-width:1250px;">Responsibility is <span class="g">taken</span>.</p>
+    <p class="big step" data-step style="font-size:clamp(1.9rem,3.8vw,3.3rem);max-width:1250px;margin-top:1.6vh;">Pass decisions to the <span class="g">front lines</span>.</p>
+    <p class="big step" data-step style="font-size:clamp(1.9rem,3.8vw,3.3rem);max-width:1250px;margin-top:1.6vh;">Praise in public, correct in <span class="g">private</span>.</p>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Becoming a leader</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Becoming a leader</h4><p><b>7:22.</b> Three lines, one click each. The full list is the last bonus slide.</p><p><b>Responsibility is taken.</b> Nobody hands it to you. Leadership can be assumed or given, but it has to be earned to keep.</p><p><b>Front lines.</b> Growth means delegating. The people closest to the customer make the call.</p><p><b>Praise in public, correct in private.</b> The second half is S16.</p></div>
+</section>
+<!-- 21 · WRAP UP -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Wrap up</div>
+  <div class="body">
+    <p class="big" style="font-size:clamp(1.6rem,3.1vw,2.7rem);">Put your team on the <span class="g">grid</span>.</p>
+    <p class="big" style="font-size:clamp(1.6rem,3.1vw,2.7rem);margin-top:1.4vh;">Write the <span class="g">scorecard</span> for one role.</p>
+    <p class="big" style="font-size:clamp(1.6rem,3.1vw,2.7rem);margin-top:1.4vh;">Name your team's <span class="g">weakest layer</span>.</p>
+    <hr class="rule" style="margin-top:3.2vh;">
+    <p class="read muted" style="max-width:1100px;">The company is a product. You build it on purpose.</p>
+  </div>
+  <div class="footer"><span>community.fitlermba.com</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Wrap up</h4><p>Three things to do before next session.</p><p><b>The grid:</b> Danny Meyer. Every person, one box. Decide what you'll do about anyone outside Can and Will.</p><p><b>The scorecard:</b> finish the three outcomes from tonight. Have Claude build out the scorecard and the interview questions. Prompt is on the session page.</p><p><b>The weakest layer:</b> bring it to S16.</p></div>
+</section>
+<!-- 22 · NEXT SESSION -->
+<section class="slide dark" data-slide>
+  <div class="eyebrow">Next session</div>
+  <div class="body">
+    <h1 style="font-size:clamp(2.2rem,5vw,4.3rem);max-width:1250px;">Session 16: Communications</h1>
+    <p style="font-family:var(--serif);font-size:clamp(1.4rem,2.9vw,2.4rem);color:var(--gold-soft);margin-top:1.2vh;font-weight:500;">One-on-ones. Feedback. Difficult conversations.</p>
+    <hr class="rule">
+    <p class="read" style="font-size:clamp(1rem,1.6vw,1.3rem);max-width:1000px;color:#C9D2DE;">Tonight you found where your team is stuck. Next time you practice the conversation that moves it.</p>
+  </div>
+  <div class="footer"><span>community.fitlermba.com</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Next session</h4><p>S16 is a practice session, in pairs. Bring a real conversation you've been putting off.</p><p>Reading: <i>Radical Candor</i> (Kim Scott). Tonight's books: <i>Who</i> and <i>The Five Dysfunctions of a Team</i>.</p><p>The next slide is blank. After it are five bonus slides: the rest of the program (23), the CEO's priority challenge (24), staff development (25), attracting great people (26), becoming a leader (27).</p></div>
+</section>
+<!-- BLANK -->
+<section class="slide dark" data-slide data-nonum="">
+  <div class="body"></div>
+  <div class="footer" style="visibility:hidden"><span></span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Blank</h4><p>Blank on purpose. Bonus slides start on the next advance: the rest of the program (23), the CEO's priority challenge (24), staff development (25), attracting great people (26), becoming a leader (27).</p></div>
+</section>
+<!-- 23 · BACK SIX (bonus) -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Bonus · Syllabus update</div>
+  <h2>The Rest of the Program: Sessions 15 to 20</h2>
+  <div class="body">
+    <div class="syl">
+      <div class="g" style="grid-row:span 2">Inside your company</div>
+      <div class="n">S15</div><div class="t">Building Your Organization</div><div class="d">Tonight</div>
+      <div class="n">S16</div><div class="t">Communications</div><div class="d">One-on-ones, feedback, difficult conversations</div>
+      <div class="g" style="grid-row:span 2">Across the table</div>
+      <div class="n">S17</div><div class="t">Negotiations</div><div class="d">A paired negotiation in the room</div>
+      <div class="n">S18</div><div class="t">Sales</div><div class="d">Founder-led selling. B2B vs. B2C</div>
+      <div class="g">Leverage</div>
+      <div class="n">S19</div><div class="t">Incorporating AI for Yourself and Your Business</div><div class="d">Working session. Bring a laptop</div>
+      <div class="g last">Putting it together</div>
+      <div class="n last">S20</div><div class="t last">Capstone</div><div class="d last">Jibby, open book. Then your one-page business case</div>
+    </div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Bonus</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The rest of the program</h4><p>Why it changed: pitching was covered in S11 and cap tables in S14, nobody here has a patent business, and you asked for negotiations and communications.</p><p><b>The order:</b> 15 and 16 are inside your company. 17 and 18 are across the table. 19 is leverage. 20 puts it all together.</p><p><b>S20:</b> Jibby is my company, so everything is on the table, including the mistakes. You make each call first, then I show what I did. Then volunteers present a one-page business case in three minutes.</p><p>The revised syllabus goes on the course site.</p></div>
+</section>
+<!-- 24 · CEO PRIORITY (bonus) -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Bonus · Leading</div>
+  <h2>The CEO's Priority Challenge</h2>
+  <div class="body">
+    <div class="grid3 mid">
+      <div class="tile top" style="text-align:center;align-items:center"><div class="tt">Team</div></div>
+      <div class="tile top" style="text-align:center;align-items:center"><div class="tt">Customers</div></div>
+      <div class="tile top" style="text-align:center;align-items:center"><div class="tt">Shareholders</div></div>
+    </div>
+    <div class="ask step" data-step style="margin-top:1.8vh"><div class="al">Vote</div><p>Who comes first?</p></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Bonus</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>The CEO's priority challenge</h4><p><b>Click and vote:</b> one hand each. Team, customers or shareholders first?</p><p>Ask one person from each camp why.</p><p>Then give your own answer and the reason.</p><p>Callback: Danny Meyer puts his own people first, on the idea that a team that's looked after looks after the guest.</p></div>
+</section>
+<!-- 25 · STAFF DEVELOPMENT (bonus) -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Bonus · Develop</div>
+  <h2>Staff Development</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="tile"><div class="tt">Invest heavily in training</div></div>
+      <div class="tile"><div class="tt">Provide mentors</div></div>
+      <div class="tile"><div class="tt">360 feedback</div></div>
+      <div class="tile"><div class="tt">After Action Reviews are mandatory</div><div class="ts">Lessons learned. Growth and accountability.</div></div>
+      <div class="tile"><div class="tt">Outside vs. inside hires</div></div>
+      <div class="tile"><div class="tt">Parallel paths</div><div class="ts">One for the function, one for management</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Bonus</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Staff development</h4><p>Your stories and your recommendations on each.</p><p><b>After Action Reviews:</b> always generate lessons learned. Make it about growth and accountability, not blame.</p><p><b>Outside vs. inside:</b> the issues with hiring over someone, and with promoting someone who isn't ready.</p><p><b>Parallel paths:</b> the answer to the manager dilemma on slide 6. A producer can earn more without managing.</p><p>The techniques (one-on-ones, feedback) are S16.</p></div>
+</section>
+<!-- 26 · ATTRACTING GREAT PEOPLE (bonus) -->
+<section class="slide wide" data-slide>
+  <div class="eyebrow">Bonus · Attract</div>
+  <h2>Attracting Great People</h2>
+  <div class="body">
+    <div class="grid5 mid">
+      <div class="tile top"><div class="tt">Salary</div></div>
+      <div class="tile top"><div class="tt">Benefits</div></div>
+      <div class="tile top"><div class="tt">Short-term incentives</div><div class="ts">Performance bonus</div></div>
+      <div class="tile top"><div class="tt">Long-term incentives</div><div class="ts">Equity</div></div>
+      <div class="tile top"><div class="tt">Special sauce</div></div>
+    </div>
+    <div class="ask" style="margin-top:1.8vh"><div class="al">Always</div><p>Be recruiting, not waiting for organic applications.</p></div>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Bonus</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Attracting great people</h4><p>Five parts of the offer. A small company rarely wins on the first two.</p><p><b>Equity:</b> callback to the option pool in S14.</p><p><b>Special sauce:</b> ask the room what theirs is. The work, the people, the flexibility, the mission.</p><p>This is the Sell step from the hiring process.</p></div>
+</section>
+<!-- 27 · BECOMING A LEADER FULL (bonus) -->
+<section class="slide dark wide" data-slide>
+  <div class="eyebrow">Bonus · Becoming a leader</div>
+  <div class="body">
+    <ul class="mini lg" style="max-width:1300px;">
+      <li style="color:#E6E1D4">Responsibility is taken</li>
+      <li style="color:#E6E1D4">Leadership can be assumed or given, but must be earned to keep</li>
+      <li style="color:#E6E1D4">Leadership often comes out of stressful times. Prepare your team for this</li>
+      <li style="color:#E6E1D4">The CEO and senior leadership need to create energy and spread it</li>
+      <li style="color:#E6E1D4">Growth requires delegation and passing decision making to the front lines</li>
+      <li style="color:#E6E1D4">Praise in public, correct in private</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Fitler MBA · S15 · Bonus</span><span class="counter" data-counter></span></div>
+  <div class="notes"><h4>Becoming a leader</h4><p>The full list. Your stories on each.</p><p><b>Stressful times:</b> leaders show up when things go wrong. Tell your team that before it happens.</p><p><b>Energy:</b> the room takes its energy from the person at the front.</p></div>
+</section>
+</div>
+
+<div class="notesbox" id="notesbox"></div>
+<div class="jump" id="jump"></div>
+<div class="hintbar">→ / space: advance · ← back · N notes · F fullscreen · number + Enter: go to slide</div>
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+  var idx = 0;
+  var notesbox = document.getElementById('notesbox');
+  var jump = document.getElementById('jump');
+  var notesOn = false;
+  var buf = '';
+  // number only the real slides; the break slide carries its own label
+  var total = 0;
+  slides.forEach(function(s){ if(!s.hasAttribute('data-nonum')){ total++; s.setAttribute('data-n', total); } });
+  function stepsOf(slide){ return Array.prototype.slice.call(slide.querySelectorAll('[data-step]')); }
+  function label(s){ return s.hasAttribute('data-nonum') ? s.getAttribute('data-nonum') : (s.getAttribute('data-n') + ' / ' + total); }
+  function paint(){
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===idx); });
+    slides.forEach(function(s){
+      s.querySelectorAll('[data-counter]').forEach(function(c){ c.textContent = label(s); });
+    });
+    var n = slides[idx].querySelector('.notes');
+    notesbox.innerHTML = n ? n.innerHTML : '<p>No notes.</p>';
+  }
+  function advance(){
+    var pending = stepsOf(slides[idx]).filter(function(el){ return !el.classList.contains('shown'); });
+    if(pending.length){ pending[0].classList.add('shown'); return; }
+    if(idx < slides.length-1){ idx++; paint(); }
+  }
+  function back(){
+    var shown = stepsOf(slides[idx]).filter(function(el){ return el.classList.contains('shown'); });
+    if(shown.length){ shown[shown.length-1].classList.remove('shown'); return; }
+    if(idx > 0){ idx--; stepsOf(slides[idx]).forEach(function(el){ el.classList.add('shown'); }); paint(); }
+  }
+  function goto_(i, revealAll){
+    idx = Math.max(0, Math.min(slides.length-1, i));
+    stepsOf(slides[idx]).forEach(function(el){ el.classList.toggle('shown', !!revealAll); });
+    paint();
+  }
+  function gotoNum(n){
+    for(var i=0;i<slides.length;i++){ if(slides[i].getAttribute('data-n') === String(n)){ goto_(i, false); return; } }
+  }
+  function showBuf(){ jump.textContent = buf ? ('Go to slide ' + buf + '  ⏎') : ''; jump.classList.toggle('on', !!buf); }
+  document.addEventListener('keydown', function(e){
+    if(/^[0-9]$/.test(e.key)){ buf = (buf + e.key).slice(-2); showBuf(); return; }
+    if(e.key === 'Enter' && buf){ e.preventDefault(); gotoNum(parseInt(buf,10)); buf=''; showBuf(); return; }
+    if(e.key === 'Escape'){ buf=''; showBuf(); return; }
+    buf=''; showBuf();
+    switch(e.key){
+      case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); advance(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); back(); break;
+      case 'Home': e.preventDefault(); goto_(0,false); break;
+      case 'End': e.preventDefault(); goto_(slides.length-1,true); break;
+      case 'n': case 'N': notesOn = !notesOn; notesbox.classList.toggle('on', notesOn); break;
+      case 'f': case 'F': if(document.fullscreenElement){document.exitFullscreen();} else {document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();} break;
+    }
+  });
+  document.addEventListener('click', function(e){
+    var g = e.target.closest('[data-goto]');
+    if(g){ gotoNum(g.getAttribute('data-goto')); return; }
+    if(e.target.closest('#notesbox, .noadv, .nt')) return;
+    if(e.clientX < window.innerWidth/3){ back(); } else { advance(); }
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
